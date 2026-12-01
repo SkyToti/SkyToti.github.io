@@ -17,7 +17,7 @@ import { Marked } from "marked";
 import { z } from "zod";
 import type { Idioma } from "./idioma";
 
-export const TIPOS_CASO = ["producto", "codigo-abierto", "web", "juego", "escritorio"] as const;
+export const TIPOS_CASO = ["producto", "codigo-abierto", "web", "juego", "escritorio", "datos", "herramienta"] as const;
 export type TipoCaso = (typeof TIPOS_CASO)[number];
 
 const url = z.url({ protocol: /^https?$/, error: "debe ser una URL http(s) completa" });

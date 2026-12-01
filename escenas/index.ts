@@ -2,11 +2,13 @@
 import type { Escena } from "./tipos";
 import cajaLibreria from "./caja-libreria";
 import crmAgenda from "./crm-agenda";
+import deckIpad from "./deck-ipad";
 import firma from "./firma";
 import historiaScroll from "./historia-scroll";
 import islaBarra from "./isla-barra";
 import itinerarioPrivado from "./itinerario-privado";
 import jefeDelMar from "./jefe-del-mar";
+import laboratorioMercados from "./laboratorio-mercados";
 import orquestaAgentes from "./orquesta-agentes";
 import puertaConFolio from "./puerta-con-folio";
 import recepcionistaWhatsapp from "./recepcionista-whatsapp";
@@ -23,6 +25,8 @@ export const ESCENAS: Readonly<Record<string, Escena>> = Object.fromEntries(
     islaBarra,
     itinerarioPrivado,
     cajaLibreria,
+    laboratorioMercados,
+    deckIpad,
   ].map((e) => [e.nombre, e]),
 );
 

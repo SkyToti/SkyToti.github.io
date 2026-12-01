@@ -5,13 +5,13 @@
 //   · por palabra: cada ventana de 1, 2 y 3 palabras seguidas del texto;
 //   · por fragmento: cualquier trozo de una palabra con el largo del término (atrapa identificadores pegados).
 // También falla si hay mapas de fuente (.map) en lo publicado. Corre en `npm run check`.
-//   node scripts/demo-limpia.mjs [ruta ...]   (por omisión: demos/crm/src, demos/crm/index.html, public/demo/crm)
+//   node scripts/demo-limpia.mjs [ruta ...]   (por omisión: demos/crm/src, demos/crm/index.html, public/demo/crm, public/demo/punto-de-venta)
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const RUTAS = ["demos/crm/src", "demos/crm/index.html", "public/demo/crm"];
+export const RUTAS = ["demos/crm/src", "demos/crm/index.html", "public/demo/crm", "public/demo/punto-de-venta"];
 
 /** [largo, hash]: se busca dentro de cada palabra */
 const POR_FRAGMENTO = [

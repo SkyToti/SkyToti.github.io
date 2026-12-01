@@ -7,9 +7,10 @@ import type { Caso } from "@/lib/contenido";
 import { rutaCaso, type Idioma } from "@/lib/idioma";
 import css from "./Siguiente.module.css";
 
-export default function Siguiente({ caso, idioma, rotulo }: { caso: Caso; idioma: Idioma; rotulo: string }) {
+/** `numero`: la posición del caso siguiente en la lista (no su `orden`, que puede ser 3.5) */
+export default function Siguiente({ caso, numero, idioma, rotulo }: { caso: Caso; numero: number; idioma: Idioma; rotulo: string }) {
   const invento = INVENTO_DE_CASO[caso.slug];
-  const nn = String(caso.orden).padStart(2, "0");
+  const nn = String(numero).padStart(2, "0");
   return (
     <nav aria-label={rotulo} className={css.franja}>
       <span aria-hidden="true" className={css.numero} data-numero={nn} />

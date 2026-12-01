@@ -63,10 +63,10 @@ export default function Caso({ idioma, slug }: { idioma: Idioma; slug: string })
       <main id="contenido" className={`pt-14 ${css.caso}`}>
         <Animar>
           <article lang={caso.sinTraducir ? "es-MX" : undefined}>
-            <CabeceraCaso caso={caso} idioma={idioma} />
+            <CabeceraCaso caso={caso} numero={i + 1} idioma={idioma} />
 
             {forma !== "sin" && principal && (
-              <Principal forma={forma} principal={principal} acompana={acompana} textos={intro} idioma={idioma} orden={caso.orden} />
+              <Principal forma={forma} principal={principal} acompana={acompana} textos={intro} idioma={idioma} orden={i + 1} />
             )}
 
             {/* La demo interactiva (misma pestaña: la demo trae su «Volver al portafolio») */}
@@ -115,7 +115,7 @@ export default function Caso({ idioma, slug }: { idioma: Idioma; slug: string })
             )}
           </article>
 
-          <Siguiente caso={siguiente} idioma={idioma} rotulo={t.siguienteCaso} />
+          <Siguiente caso={siguiente} numero={((i + 1) % casos.length) + 1} idioma={idioma} rotulo={t.siguienteCaso} />
         </Animar>
       </main>
       <Pie idioma={idioma} />

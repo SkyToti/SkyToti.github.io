@@ -1,0 +1,107 @@
+/* Escenario «Deck del iPad». Celular y tableta: apilado dentro del relleno (texto, video, consola). Escritorio: rejilla
+   de dos columnas: el video grande arriba a la izquierda (deja 5vw de orilla para la línea); a la derecha el texto y,
+   debajo, la consola grande saliéndose por la derecha y por abajo. */
+.escena {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.derecha {
+  position: relative;
+}
+.numero {
+  top: -8px;
+  left: auto;
+  right: var(--relleno);
+}
+.titulo {
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-variation-settings: "wdth" 90;
+  text-wrap: balance;
+  color: var(--color-hueso);
+}
+.resumen {
+  margin-top: 1rem;
+  color: var(--color-hueso-apagado);
+  font-size: 1.125rem;
+}
+.pildoras {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.boton {
+  margin-top: 1.75rem;
+}
+.lado {
+  margin: 0 var(--relleno);
+}
+.consola[data-idioma="es"] :global([data-g$="-en"]),
+.consola[data-idioma="en"] :global([data-g$="-es"]) {
+  display: none;
+}
+.consola {
+  position: relative;
+}
+.consola :global(svg[data-dibujo]) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* los botones de verdad, transparentes encima de los dibujados (el dibujo se hunde por GSAP) */
+.tecla {
+  position: absolute;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tecla:focus-visible {
+  outline: 2px solid var(--color-ambar);
+  outline-offset: 3px;
+}
+
+@media (min-width: 1024px) {
+  .escena {
+    display: grid;
+    grid-template-columns: 5vw 54vw minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 0;
+    row-gap: 0;
+    padding-top: clamp(40px, 6svh, 80px);
+    padding-bottom: 0;
+  }
+  .vista {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    z-index: 1;
+  }
+  .derecha {
+    grid-column: 3;
+    grid-row: 1;
+    padding-left: 3vw;
+    padding-right: var(--relleno);
+  }
+  .numero {
+    top: -28px;
+    right: var(--relleno);
+  }
+  .texto {
+    padding: 0;
+  }
+  /* la consola: bajo el texto, se sale por la derecha y por abajo, y su esquina pisa el pie del video */
+  .lado {
+    grid-column: 2 / span 2;
+    grid-row: 2;
+    justify-self: end;
+    width: 44vw;
+    margin: 2svh -7vw -6vw 0;
+    z-index: 2;
+  }
+}

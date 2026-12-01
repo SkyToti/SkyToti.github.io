@@ -42,6 +42,8 @@ import ambienteMas from "./ambiente-mas.json";
 import buzon from "./buzon.json";
 import estampaCopiado from "./estampa-copiado.json";
 import estampaCopied from "./estampa-copied.json";
+import consolaDirecto from "./consola-directo.json";
+import maquinaGalton from "./maquina-galton.json";
 import monograma from "./monograma.json";
 import noEncontrada from "./no-encontrada.json";
 import pieHaku from "./pie-haku.json";
@@ -114,6 +116,8 @@ export const DIBUJOS = {
   "buzon": buzon as unknown as DatosDibujo,
   "estampa-copiado": estampaCopiado as unknown as DatosDibujo,
   "estampa-copied": estampaCopied as unknown as DatosDibujo,
+  "consola-directo": consolaDirecto as unknown as DatosDibujo,
+  "maquina-galton": maquinaGalton as unknown as DatosDibujo,
   "monograma": monograma as unknown as DatosDibujo,
   "no-encontrada": noEncontrada as unknown as DatosDibujo,
   "pie-haku": pieHaku as unknown as DatosDibujo,

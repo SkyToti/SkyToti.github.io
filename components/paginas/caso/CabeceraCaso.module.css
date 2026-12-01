@@ -240,3 +240,12 @@
     pointer-events: auto;
   }
 }
+
+/* ── Laboratorio de mercados: la máquina de Galton, alta y angosta, sale por arriba y por abajo ──────────────────── */
+@media (min-width: 1024px) {
+  .conGalton {
+    --ancho-invento: min(30vw, 50svh);
+    --sale-invento: -6vw;
+    --arriba-invento: 50%;
+  }
+}

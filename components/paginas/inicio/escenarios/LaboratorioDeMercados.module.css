@@ -1,0 +1,186 @@
+/* Escenario «Laboratorio de mercados». Celular y tableta: apilado dentro del relleno (texto, cifras, máquina, radar).
+   Escritorio: la máquina alta en capa a la izquierda (deja 5vw de orilla para la línea) saliéndose por arriba; a la
+   derecha el texto, las cifras en fila y el radar grande inclinado. */
+.escena {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.contenido {
+  order: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.numero {
+  top: -8px;
+  left: auto;
+  right: var(--relleno);
+}
+.titulo {
+  font-size: clamp(2rem, 4.4vw, 4.25rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-variation-settings: "wdth" 90;
+  text-wrap: balance;
+  color: var(--color-hueso);
+}
+.resumen {
+  margin-top: 1rem;
+  color: var(--color-hueso-apagado);
+  font-size: 1.125rem;
+}
+.pildoras {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.boton {
+  margin-top: 1.75rem;
+}
+
+/* Las dos cifras: protagonistas, en mono y ámbar. */
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  margin: 0 var(--relleno);
+  padding: 0;
+  list-style: none;
+}
+.cifra {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--color-linea-viva);
+}
+.valor {
+  font-family: var(--letra-mono);
+  font-size: clamp(2.5rem, 11vw, 6rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ambar);
+  white-space: nowrap;
+}
+.etiqueta {
+  max-width: 24ch;
+  color: var(--color-hueso-apagado);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+/* La máquina (en celular y tableta va después del texto y las cifras, antes del radar) */
+.lado {
+  order: 1;
+  margin: 0 var(--relleno);
+}
+.maquina {
+  position: relative;
+  max-width: 30rem;
+  margin: 0 auto;
+  cursor: pointer;
+}
+.maquina :global(svg[data-dibujo]) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.maquina[data-idioma="es"] :global([data-g$="-en"]),
+.maquina[data-idioma="en"] :global([data-g$="-es"]) {
+  display: none;
+}
+.bolitas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.bolitas circle {
+  fill: var(--color-hueso);
+  stroke: var(--color-noche);
+  stroke-width: 1.5;
+}
+.soltar {
+  position: absolute;
+  left: 50%;
+  top: 0.6%;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border: 1.5px solid var(--color-ambar);
+  border-radius: 999px;
+  background: var(--color-noche);
+  color: var(--color-ambar);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--dur-micro, 0.18s) cubic-bezier(0.16, 1, 0.3, 1);
+}
+.soltar:hover {
+  transform: translateX(-50%) translateY(-2px);
+}
+.soltar:active {
+  transform: translateX(-50%) translateY(1px) scale(0.97);
+}
+.soltar:focus-visible {
+  outline: 2px solid var(--color-ambar);
+  outline-offset: 4px;
+}
+/* sin movimiento (o sin JavaScript) no hay bolitas que soltar */
+:global(html:not(.mueve)) .soltar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .escena {
+    --ancho-maquina: min(38vw, 64svh);
+    display: block;
+    padding-left: calc(5vw + var(--ancho-maquina) + 2vw);
+    padding-right: 3vw;
+    padding-top: clamp(48px, 7svh, 88px);
+    padding-bottom: clamp(32px, 5svh, 64px);
+    min-height: calc(var(--ancho-maquina) * 1.62);
+  }
+  /* la máquina, alta, sale por arriba (el embudo queda cortado por la orilla) */
+  .lado {
+    position: absolute;
+    left: 5vw;
+    top: -11svh;
+    width: var(--ancho-maquina);
+    margin: 0;
+  }
+  .maquina {
+    max-width: none;
+  }
+  .contenido {
+    gap: clamp(20px, 3.5svh, 36px);
+  }
+  .numero {
+    top: -24px;
+    right: 0;
+  }
+  .texto {
+    padding: 0;
+  }
+  .cifras {
+    margin: 0;
+    flex-wrap: nowrap;
+    gap: 3vw;
+  }
+  .valor {
+    font-size: clamp(3rem, 4.4vw, 6rem);
+  }
+  .vista {
+    align-self: flex-end;
+  }
+  .soltar {
+    top: calc(11svh + 6px);
+  }
+}

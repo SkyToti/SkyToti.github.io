@@ -37,11 +37,19 @@ export default function PuntoDeVenta({ caso, numero, idioma }: PropsEscenario) {
             {caso.demo && <span className="rotulo-chico rounded-full border border-ambar px-3 py-1 text-ambar">{t.demoInteractiva}</span>}
             <span className="rotulo-chico text-hueso-apagado">{caso.anio}</span>
           </p>
-          <a href={href} className={`boton boton-principal ${css.boton}`}>
-            {tx.verElCaso}
-            <span className="sr-only">: {caso.titulo}</span>
-            <span aria-hidden="true">→</span>
-          </a>
+          <p className={css.botones}>
+            {caso.demo && (
+              <a href={caso.demo} className="boton boton-principal">
+                {t.abrirDemo}
+                <span aria-hidden="true">→</span>
+              </a>
+            )}
+            <a href={href} className={`boton ${caso.demo ? "" : "boton-principal"}`}>
+              {tx.verElCaso}
+              <span className="sr-only">: {caso.titulo}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </p>
         </Texto>
         {principal && <Vista medio={principal} ancho="58vw" inclina={-3} href={href} idioma={idioma} className={css.vista} />}
       </div>

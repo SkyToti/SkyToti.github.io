@@ -285,8 +285,9 @@
       width: 40vw;
     }
   }
-  /* por la izquierda deja libre el carril de la línea viva (la tira recorta lo que pasa) */
-  .tira {
+  /* por la izquierda deja libre el carril de la línea viva (la tira recorta lo que pasa). Con `.escena` delante: el
+     `margin-inline: 0` de vista.module.css tiene la misma especificidad y, según el orden en que lleguen las hojas, ganaba */
+  .escena .tira {
     margin-top: clamp(40px, 8svh, 96px);
     margin-left: max(72px, 5vw);
   }

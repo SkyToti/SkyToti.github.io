@@ -1,7 +1,9 @@
 // Qué escenario pinta cada caso en «Trabajo»: slug → componente. Un slug que no esté aquí usa la lámina común.
 import type { ComponentType } from "react";
 import CrmDental from "./CrmDental";
+import DeckDelIpad from "./DeckDelIpad";
 import LaElegia from "./LaElegia";
+import LaboratorioDeMercados from "./LaboratorioDeMercados";
 import LaIsla from "./LaIsla";
 import Lamina, { type PropsEscenario } from "./Lamina";
 import MinecraftRconMcp from "./MinecraftRconMcp";
@@ -17,10 +19,12 @@ export const ESCENARIOS: Readonly<Record<string, ComponentType<PropsEscenario>>>
   "recepcionista-ia": RecepcionistaIa,
   "crm-dental": CrmDental,
   "yacontesto-web": YacontestoWeb,
+  "laboratorio-de-mercados": LaboratorioDeMercados,
   "minecraft-rcon-mcp": MinecraftRconMcp,
   "taller-claude": TallerClaude,
   "la-elegia": LaElegia,
   "la-isla": LaIsla,
+  "deck-del-ipad": DeckDelIpad,
   "tierra-de-viajes": TierraDeViajes,
   "punto-de-venta": PuntoDeVenta,
 };

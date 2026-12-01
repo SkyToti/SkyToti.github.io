@@ -43,7 +43,15 @@ estaciones:
   punto-de-venta:
     - "That reading bee and I aren't friends. Too much book."
     - "Diego was customer, user and builder. That's how you learn."
-    - "It is paused today. I know a lot about pauses."
+    - "Diego rebuilt it in Rust. It opens before I can blink."
+  laboratorio-de-mercados:
+    - "He tested 14,580 strategies. None of them beats a nap."
+    - "Diego distrusts high hit rates. I distrust the vacuum."
+    - "The neural network guessed like me: at random."
+  deck-del-ipad:
+    - "A button for everything. I would ask for one for food."
+    - "With nobody connected, it sleeps. Finally, someone gets me."
+    - "Diego tested it on real streams. I made it on camera."
   como-trabajo:
     - "Diego decides what gets built. The AI writes. He reviews."
     - "Nothing gets in without a test. His favorite rule."

@@ -43,7 +43,15 @@ estaciones:
   punto-de-venta:
     - "Esa abeja lectora me cae regular. Mucho libro, poca siesta."
     - "Diego fue cliente, usuario y constructor. Así sí se aprende."
-    - "Hoy está en pausa. De pausas yo sé bastante."
+    - "Diego lo rehízo en Rust. Abre antes de que yo parpadee."
+  laboratorio-de-mercados:
+    - "Probó 14,580 estrategias. Ninguna le gana a una siesta."
+    - "Diego desconfía de los aciertos altos. Yo de la aspiradora."
+    - "La red neuronal adivinó como yo: al azar."
+  deck-del-ipad:
+    - "Un botón para cada cosa. Yo pediría uno para la comida."
+    - "Sin nadie conectado, duerme. Por fin alguien me entiende."
+    - "Diego lo probó en directos de verdad. Yo salí a cuadro."
   como-trabajo:
     - "Diego decide qué se hace. La IA escribe. Él revisa."
     - "Nada entra sin prueba. Es su regla favorita."

@@ -1,5 +1,6 @@
 // Textos de interfaz (lo que no es contenido): botones, títulos fijos, etiquetas.
 // El contenido (perfil, casos, «más») va en Markdown en contenido/ y lo lee lib/contenido.ts.
+import type { TipoCaso } from "./contenido";
 import type { Idioma } from "./idioma";
 
 type Textos = {
@@ -57,7 +58,7 @@ type Textos = {
   siguienteCaso: string;
   pasos: string;
   sinTraducir: string;
-  tipos: Record<"producto" | "codigo-abierto" | "web" | "juego" | "escritorio", string>;
+  tipos: Record<TipoCaso, string>;
 };
 
 export const TEXTOS: Record<Idioma, Textos> = {
@@ -114,6 +115,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
       web: "Web",
       juego: "Juego",
       escritorio: "Escritorio",
+      datos: "Datos",
+      herramienta: "Herramienta",
     },
   },
   en: {
@@ -170,6 +173,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
       web: "Web",
       juego: "Game",
       escritorio: "Desktop",
+      datos: "Data",
+      herramienta: "Tool",
     },
   },
 };

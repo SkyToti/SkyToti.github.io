@@ -37,8 +37,11 @@
   align-items: center;
   gap: 0.75rem;
 }
-.boton {
+.botones {
   margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 .pasillo {
   display: none;
