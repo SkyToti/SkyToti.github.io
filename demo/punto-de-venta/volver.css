@@ -1,0 +1,23 @@
+/* Solo en la copia del portafolio (no en la app): el «Volver al portafolio», como la franja de la demo del CRM.
+   Va arriba a la derecha, encima de todo, para no tapar el riel ni el aviso de «Demostración» de la app. */
+.volver-portafolio {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  right: 12px;
+  z-index: 50;
+  padding: 7px 14px;
+  border: 1.5px solid #f5b455;
+  border-radius: 999px;
+  background: #0b1220;
+  color: #f5b455;
+  font: 600 14px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+}
+.volver-portafolio:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.volver-portafolio:focus-visible {
+  outline: 2px solid #f5b455;
+  outline-offset: 3px;
+}

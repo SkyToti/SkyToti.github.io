@@ -1,0 +1,1507 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diego Benítez · Desarrollador Full Stack con IA</title>
+<meta name="description" content="Portafolio de Diego Benítez: dirijo agentes de IA para construir software que funciona. Diez proyectos, cada uno con su prueba real.">
+<meta property="og:title" content="Diego Benítez · Desarrollador Full Stack con IA">
+<meta property="og:description" content="Dirijo agentes de IA para construir software que funciona. Diez proyectos, cada uno con su prueba real.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://skytoti.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-icon.png">
+<script>
+// idioma: español salvo que el enlace traiga ?lang=en (o /en/, que redirige aquí) o que ya se haya elegido inglés
+(function () { var q = new URLSearchParams(location.search).get("lang"), g = null;
+  try { if (q === "en" || q === "es") localStorage.setItem("idioma", q); g = localStorage.getItem("idioma"); } catch (e) {}
+  if ((q || g) === "en") { var d = document.documentElement; d.lang = "en"; document.title = "Diego Benítez · Full Stack Developer with AI"; } })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=JetBrains+Mono:wght@500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --noche:#0B1220; --hueso:#EDE6D6; --apagado:#A7A698; --ambar:#F5B455; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: var(--noche); color: var(--hueso); font-family: "Bricolage Grotesque", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  .recorrido { height: 1060svh; position: relative; }
+  .ventana { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .set { position: absolute; transform-origin: 46% 80%; will-change: transform; }
+  .capa { position: absolute; will-change: transform; pointer-events: none; user-select: none; -webkit-user-select: none; }
+  .capa img { display: block; width: 100%; height: auto; }
+  .fondo { inset: -3% -2% auto -2%; width: 104%; }
+  .fondo img { width: 100%; }
+  .escritorio { left: 37%; width: 60%; top: 41.5%; }
+  /* primer plano en dos capas de UNA imagen cada una (Chrome compone una imagen sola sin volver a pintarla;
+     dos imágenes en la misma capa se repintaban en cada cuadro del acercamiento) */
+  .frente { top: -10%; opacity: .96; filter: none; }
+  .frente.planta { left: -4%; width: 66.96%; }
+  .frente.cortina { left: 62.96%; width: 41.04%; transform-origin: 80% 0; }
+  .luz { position: absolute; left: 40%; top: 46%; width: 26%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(245,180,85,.30) 0%, rgba(245,180,85,.10) 40%, rgba(245,180,85,0) 70%); will-change: opacity; }
+  .haku { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; -webkit-tap-highlight-color: transparent; }
+  .haku img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; visibility: hidden; }
+  .haku img.ve { visibility: visible; }
+  .sombra { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+  .sombra img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; visibility: hidden; }
+  .sombra img.ve { visibility: visible; }
+  .haku .cuerpo { position: absolute; pointer-events: auto; cursor: pointer; }
+  .abeja { position: absolute; width: 5.5%; aspect-ratio: 1; pointer-events: none; will-change: transform; opacity: 0; }
+  .abeja img { width: 100%; }
+  .velo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(11,18,32,.55) 0%, rgba(11,18,32,.2) 30%, rgba(11,18,32,0) 50%); }
+  .grano { position: absolute; inset: -64px; pointer-events: none; opacity: .09; background: url(img/grano.webp) repeat; will-change: transform; }
+  .texto { position: absolute; left: 5vw; top: 15svh; max-width: 32rem; z-index: 5; will-change: transform, opacity; }
+  .mono { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--apagado); }
+  h1 { font-size: clamp(2.8rem, 7.4vw, 6.6rem); font-weight: 700; font-variation-settings: "wdth" 90; line-height: .93; letter-spacing: -.02em; margin-top: .7rem; }
+  .titular { margin-top: 1rem; font-size: clamp(1.05rem, 1.7vw, 1.35rem); line-height: 1.4; }
+  .botones { display: flex; gap: .6rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .botones a { padding: .75rem 1.15rem; border-radius: 6px; font-weight: 600; font-size: .95rem; color: var(--hueso); text-decoration: none; border: 1.5px solid var(--hueso); }
+  .botones a.uno { background: var(--ambar); color: var(--noche); border-color: var(--ambar); }
+  .pista { position: absolute; right: 4vw; bottom: 4svh; z-index: 5; text-align: right; transition: opacity .3s; }
+  .idioma { position: absolute; right: max(14px, 2.2vw); top: max(12px, 2svh); z-index: 6; min-width: 52px; padding: 11px 12px 9px; text-align: center; text-decoration: none; color: #1b2130;
+    font: 700 16px/1 "Courier Prime", monospace; background: url(img/tira.webp) center / 100% 100% no-repeat; rotate: 2deg; -webkit-tap-highlight-color: transparent; }
+  .idioma:hover { rotate: -1deg; } .idioma:focus-visible { outline: 2px dashed var(--ambar); outline-offset: 3px; }
+  .segundo { position: absolute; left: 5vw; bottom: 12svh; max-width: 30rem; z-index: 5; opacity: 0; will-change: transform, opacity; }
+  .segundo h2 { font-size: clamp(1.8rem, 3.6vw, 3rem); font-weight: 650; line-height: 1.02; margin-top: .6rem; }
+  .segundo p { margin-top: .8rem; font-size: 1.0625rem; line-height: 1.6; }
+
+
+  /* ── el texto vive en objetos de papel del set (nada flota sin algo que lo sostenga) ── */
+  .maquina { font-family: "Courier Prime", "Courier New", monospace; color: #1b2130; }
+  .titulo { position: relative; width: clamp(290px, 42vw, 700px); aspect-ratio: 1400 / 294; margin: 0; }
+  .titulo img { position: absolute; top: 0; height: 100%; display: block; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+  .titulo .letra { position: absolute; top: 0; height: 100%; cursor: pointer; will-change: transform; }
+  .titulo .letra img { position: static; width: 100%; height: 100%; }
+  .tira { position: relative; width: clamp(290px, 38vw, 600px); aspect-ratio: 1100 / 289; margin: .2rem 0 0 1.2%;
+    background: url(img/tira.webp) center / 100% 100% no-repeat; display: flex; align-items: center; justify-content: center;
+    padding: 0 11%; font-size: clamp(12.5px, 1.28vw, 18px); font-weight: 700; letter-spacing: .01em; text-align: center; line-height: 1.25; }
+  /* cada etiqueta cuelga de su tachuela clavada bajo la tira, con el hilo tenso hasta el ojal (herramientas/etiquetas-colgadas.py) */
+  .etiquetas { display: flex; align-items: flex-start; gap: clamp(6px, 1.2vw, 16px); margin: -.55rem 0 0 4%; }
+  .etiqueta { position: relative; width: clamp(80px, 7.4vw, 110px); aspect-ratio: 420 / 1091; display: flex; align-items: flex-end; justify-content: center;
+    text-decoration: none; font-size: clamp(13px, 1.2vw, 16px); font-weight: 700; line-height: 1.1; text-align: center;
+    background: url(img/etiqueta-hueso-colgada.webp) center / 100% 100% no-repeat; transform-origin: 51.7% 4.4%; will-change: transform; -webkit-tap-highlight-color: transparent; }
+  .etiqueta span { position: absolute; left: 8%; right: 8%; bottom: 17%; text-align: center; }
+  .etiqueta.ambar { background-image: url(img/etiqueta-ambar-colgada.webp); aspect-ratio: 420 / 1006; transform-origin: 43.6% 4%; }
+  /* la hoja sale del cajón y la cámara la «toma»: viene al frente, grande y legible, a saltos de stop-motion */
+  .velo-hoja { position: fixed; inset: 0; background: #070b16; opacity: 0; pointer-events: none; z-index: 8; will-change: opacity; }
+  .hoja-grande { position: fixed; left: 0; top: 0; width: 900px; aspect-ratio: 900 / 1092; z-index: 9; visibility: hidden;
+    transform-origin: 0 0; will-change: transform; display: block; -webkit-tap-highlight-color: transparent; }
+  .hoja-grande img { width: 100%; height: 100%; display: block; }
+  .hoja-grande span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* el texto ya va escrito a máquina en la hoja */
+  .hoja-grande.ver { visibility: visible; }
+  .etiqueta:focus-visible { outline: 2px dashed var(--ambar); outline-offset: 3px; }
+  .ficha { position: absolute; left: 5vw; bottom: 9svh; width: clamp(280px, 33vw, 470px); min-height: calc(clamp(280px, 33vw, 470px) * 627 / 900);
+    background: url(img/ficha.webp) center / 100% 100% no-repeat; padding: 9% 9% 8% 8%; z-index: 5; opacity: 0; transform-origin: 50% 4%; will-change: transform, opacity; }
+  .ficha h2 { font-size: clamp(1.05rem, 1.7vw, 1.45rem); font-weight: 700; line-height: 1.15; margin-top: .2rem; }
+  .ficha p { margin-top: .55rem; font-size: clamp(.85rem, 1.05vw, 1rem); line-height: 1.45; }
+  .ficha .num { font-size: .8rem; opacity: .7; }
+  .pista { font-family: "Courier Prime", monospace; font-weight: 700; color: #1b2130; background: url(img/tira.webp) center / 100% 100% no-repeat;
+    padding: .55rem 1.6rem; font-size: 12.5px; letter-spacing: .02em; text-transform: none; transform: rotate(1.5deg); }
+  .cielo { position: absolute; left: 39%; top: 13.5%; width: 53.5%; height: 22%; overflow: hidden; pointer-events: none; }
+  .nube { position: absolute; will-change: transform; }
+  .nube img { width: 100%; display: block; }
+  .vapor { position: absolute; left: 57%; top: 38.5%; width: 5%; transform-origin: 50% 100%; will-change: transform, opacity; pointer-events: none; }
+  .vapor img { width: 100%; display: block; }
+
+  /* ── lámpara títere ── */
+  .titere { position: absolute; left: 0; top: 0; width: 2400px; height: 1340px; transform-origin: 0 0; pointer-events: none; }
+  .titere .pieza { position: absolute; will-change: transform; }
+  .titere .pieza img { display: block; width: 100%; height: 100%; }
+  .titere .halo, .titere .foco-apagado { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+  .titere .halo { width: 300px; height: 300px; background: radial-gradient(closest-side, rgba(255,214,140,.55), rgba(245,180,85,.18) 45%, rgba(245,180,85,0)); will-change: opacity; }
+  .titere .foco-apagado { width: 110px; height: 110px; background: radial-gradient(closest-side, rgba(52,40,32,.9), rgba(52,40,32,.6) 60%, rgba(52,40,32,0)); opacity: 0; }
+  /* ── objetos que se tocan ── */
+  .toque { position: absolute; pointer-events: auto; cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  .toque:focus-visible { outline: 2px dashed var(--ambar); outline-offset: 4px; border-radius: 8px; }
+  .oscuro { position: absolute; inset: 0; pointer-events: none; background: #050913; opacity: 0; display: none; }
+  .set.apagada .escritorio:not(.destellos), .set.apagada .frente { filter: brightness(.5) saturate(.85); }
+  .luces { aspect-ratio: 2600 / 1451; }
+  .luces img { position: absolute; left: 36.154%; top: 37.974%; width: 50.154%; height: auto; opacity: 0; will-change: opacity; }
+  .destellos { pointer-events: none; }
+  /* el cajón: cuadros renderizados en Blender (blender/escena-cajon.py), recortados a 641×541 px del escritorio */
+  .cajon-anim { position: absolute; left: 67.2917%; top: 59.6269%; width: 26.7083%; aspect-ratio: 641 / 541; pointer-events: none; }
+  .cajon-anim img { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+  .cajon-anim img.ver { visibility: visible; }
+  .hoja-cv { display: none; }
+  .set.cajon-abierto .hoja-cv { display: block; }
+  .destellos img.base { visibility: hidden; }
+  .destello { position: absolute; border-radius: 50%; opacity: 0; will-change: opacity; transform: translate(-50%, -50%); }
+  .destello.pantalla { background: radial-gradient(closest-side, rgba(170,205,255,.75), rgba(120,160,255,.28) 55%, rgba(120,160,255,0)); }
+  .destello.foco { background: radial-gradient(closest-side, rgba(255,236,190,.95), rgba(255,190,110,.35) 45%, rgba(255,190,110,0)); }
+  .destello.lampara { background: radial-gradient(closest-side, rgba(255,214,140,.85), rgba(245,180,85,.25) 50%, rgba(245,180,85,0)); }
+  .abeja { pointer-events: auto; cursor: pointer; }
+  @media (max-width: 820px) and (orientation: portrait) {
+    .velo { background: linear-gradient(180deg, rgba(11,18,32,.6) 0%, rgba(11,18,32,.25) 36%, rgba(11,18,32,0) 55%); }
+    .titulo { width: 88vw; } .tira { width: 84vw; font-size: 13.5px; }
+    .ficha { left: 6vw; right: 6vw; width: auto; min-height: 0; bottom: auto; top: 10svh; }
+    .texto { top: 11svh; right: 6vw; }
+  }
+
+  /* ══ el cuarto: la repisa de proyectos, el corcho y el contacto (todo en un lienzo de 2900×1000 unidades) ══ */
+  .mundo { position: absolute; inset: 0; will-change: transform; }
+  .cuarto { position: absolute; left: 100%; top: 0; width: 100%; height: 100%; overflow: hidden; background: #02132b; visibility: hidden; }
+  /* la esquina del cuarto: una franja en sombra del mismo azul del muro tapa la unión del escritorio con la pared
+     (sin máscaras: es un degradado quieto que viaja con la cámara) */
+  .esquina { position: absolute; left: calc(100% - min(24vw, 320px)); top: 0; width: min(48vw, 640px); height: 100%; pointer-events: none; visibility: hidden;
+    background: linear-gradient(90deg, rgba(2,19,43,0) 0%, rgba(2,19,43,.78) 30%, #02132b 46%, #02132b 54%, rgba(2,19,43,.78) 70%, rgba(2,19,43,0) 100%); }
+  .lienzo { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+  .lienzo > * { position: absolute; }
+  .lienzo img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+  .lienzo .espejo img { transform: scaleX(-1); }
+  .obj { -webkit-tap-highlight-color: transparent; cursor: pointer; }
+  .obj img { object-fit: contain; object-position: 50% 100%; }
+  .obj:hover img, .obj:focus-visible img { translate: 0 -3%; }      /* realce inmediato: el objeto se levanta un poco */
+  .obj:focus-visible { outline: 2px dashed var(--ambar); outline-offset: 2px; }
+  .rot { font-family: "Courier Prime", monospace; font-weight: 700; color: #1b2130; display: flex; align-items: center; justify-content: center;
+    text-align: center; line-height: 1.08; padding: 0 calc(var(--u) * 4px); background: url(img/tira.webp) center / 100% 100% no-repeat; font-size: calc(var(--u) * 6px); pointer-events: none; }
+  .plancha { font-family: "Courier Prime", monospace; font-weight: 700; color: #1b2130; text-align: center; pointer-events: none; display: flex; flex-direction: column; justify-content: center; }
+  .plancha b { font-size: calc(var(--u) * 30px); letter-spacing: .16em; line-height: 1; }
+  .plancha span { font-size: calc(var(--u) * 8px); margin-top: .35em; opacity: .75; }
+  .tarjeta { font-family: "Courier Prime", monospace; color: #1b2130; padding: calc(var(--u) * 10px) calc(var(--u) * 7px) 0; font-size: calc(var(--u) * 7.5px); line-height: 1.15; pointer-events: none; }
+  .tarjeta b { display: block; font-size: 1.9em; line-height: 1; margin-bottom: .2em; }
+  .tarjeta.centro b { font-size: 2.1em; margin-top: .6em; }
+  .cama-frente { pointer-events: none; }
+  #segundo, .pista { pointer-events: none; }
+  .haku-cama { pointer-events: none; visibility: hidden; }
+  .sombra-cuarto { pointer-events: none; visibility: hidden; border-radius: 50%; background: radial-gradient(closest-side, rgba(40,24,12,.75), rgba(40,24,12,0)); }
+  .haku-cama img { position: absolute; visibility: hidden; }
+  .haku-cama img.ve { visibility: visible; }
+  .ficha-cuarto { left: auto; right: 4vw; bottom: auto; top: 50%; translate: 0 -50%; min-height: 0; width: clamp(300px, 30vw, 460px); padding: 2.2rem 2rem 1.9rem 2rem; }
+  .ficha-cuarto ul { list-style: none; padding: 0; margin: .5rem 0 0; }
+  .ficha-cuarto li { margin-top: .6rem; font-size: clamp(.82rem, .95vw, .95rem); line-height: 1.35; }
+  .ficha-cuarto li b { display: block; font-size: 1.05em; }
+  .ficha-cuarto a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  /* en vertical (celular o iPad), la ficha se clava abajo, o arriba si la toma lo pide (igual que la zona de la cámara en JS) */
+  @media (orientation: portrait) {
+    .ficha-cuarto { left: 50%; right: auto; width: min(92vw, 620px); top: auto; bottom: 2svh; translate: -50% 0; padding: 1.4rem 1.4rem 1.2rem; }
+    .ficha-cuarto.arriba { top: 2svh; bottom: auto; }
+  }
+  @media (max-width: 820px) and (orientation: portrait) {
+    .ficha-cuarto h2 { font-size: 1.05rem; }
+    .ficha-cuarto li { font-size: .8rem; margin-top: .4rem; }
+  }
+
+  /* ══ el caso (fase 4): la colmena se cae de la repisa al mostrador de mi puesto, y la cámara entra (cuadro B) ══ */
+  .caso { position: fixed; inset: 0; z-index: 20; visibility: hidden; background: #0b1220; will-change: transform; }
+  .caso.abierto { visibility: visible; }
+  .caso-scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  /* con el caso encima, la escena de atrás no se pinta (la tapa entera): así el caso tiene toda la tarjeta para él */
+  body.caso-tapa > :not(#caso):not(.caido):not(script) { visibility: hidden; }
+  .caido { position: fixed; z-index: 30; pointer-events: none; transform-origin: 50% 100%; will-change: transform; }
+  .pv { position: relative; height: 1400svh; }
+  .pv-ventana { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .pv-set { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+  /* en PC el set NO fija su trazado: el navegador lo vuelve a trazar a la escala de cada plano y los planos medios salen
+     nítidos (en táctil se queda fijo: ahí manda la fluidez y la memoria) */
+  @media (hover: hover) and (pointer: fine) and (min-width: 1000px) { .pv-set { will-change: auto; } }
+  .pv-foto { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .pv-borroso, .pv-noche { opacity: 0; }
+  .pv-noche { clip-path: inset(0 0 100% 0); }
+  .pz { position: absolute; display: block; pointer-events: none; }
+  .pz > img { width: 100%; height: 100%; display: block; }
+  .pz.oculto { visibility: hidden; }
+  /* la pantalla: un rectángulo 1320×1000 llevado a las esquinas del cristal; lo real entra completo, sin aplastar */
+  /* la pantalla va en su PROPIA capa: se traza a su tamaño real (1320 px o lo que diga «tam») y no al tamaño chico que tiene
+     dentro del set; así la prueba se ve nítida cuando la cámara se acerca (el set se traza una vez, a escala 1, y se amplía) */
+  .pv-pantalla { position: absolute; left: 0; top: 0; width: 1320px; height: 1000px; transform-origin: 0 0; background: #0a111d; overflow: hidden; will-change: transform; }
+  .pv-pantalla video, .pv-pantalla .cap { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+  .pv-pantalla .cap { visibility: hidden; }
+  .pv-pantalla .marca { position: absolute; right: 9%; top: 24%; width: 23%; height: auto; visibility: hidden; rotate: -9deg; }
+  .pv-marco { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Haku viene de otra luz (cuarto azul): se calienta para la del puesto */
+  .pv-haku { filter: sepia(.32) saturate(.82) brightness(.9) contrast(1.04) drop-shadow(0 3px 3px rgba(20,10,0,.55)); }
+  .pv-haku img { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+  .pv-haku img.ve { visibility: visible; }
+  .pv-flash { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,246,220,.95), rgba(255,220,160,.45) 45%, rgba(255,210,150,0)); opacity: 0; mix-blend-mode: screen; }
+  .pv-sombra { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(25,14,4,.55), rgba(25,14,4,0)); opacity: 0; }
+  /* papel: textura recortada (nunca estirada) + tachuela aparte; el texto decide el alto */
+  .papel { position: absolute; background: url(img/puesto/papel.webp) center / cover var(--hueso); color: #1b2130;
+    font-family: "Courier Prime", monospace; box-shadow: 0 10px 22px rgba(0,0,0,.45), 0 2px 3px rgba(0,0,0,.35); }
+  .papel::before { content: ""; position: absolute; left: 50%; top: -22px; width: 34px; height: 40px; translate: -50% 0;
+    background: url(img/puesto/tachuela.webp) center / contain no-repeat; filter: drop-shadow(2px 3px 2px rgba(0,0,0,.45)); }
+  .pv-letrero { padding: 1.1em 1.4em 1em; text-align: center; z-index: 3; rotate: -1.2deg; }
+  .pv-letrero h1 { font-size: clamp(34px, 4.2vw, 64px); line-height: 1; font-weight: 700; letter-spacing: .01em; }
+  .pv-letrero p { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.35; margin-top: .45em; }
+  .pv-ticket { padding: 1.1em 1.15em 2.1em; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.42; z-index: 3; visibility: hidden;
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+            mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; }
+  .pv-ticket::before { display: none; }
+  .pv-ticket h2 { font-size: 1.25em; line-height: 1.2; margin-bottom: .35em; }
+  .pv-ticket .linea { border-top: 2px dashed rgba(27,33,48,.5); margin: .6em 0; }
+  .pv-ticket .cifra { display: flex; justify-content: space-between; align-items: baseline; gap: .8em; font-weight: 700; }
+  .pv-ticket .cifra span:last-child { white-space: nowrap; }
+  .pv-volver { position: absolute; left: 14px; top: 0; z-index: 5; width: clamp(96px, 7.6vw, 112px); aspect-ratio: 420 / 1091; text-decoration: none; color: #1b2130;
+    background: url(img/etiqueta-hueso-colgada.webp) center / 100% 100% no-repeat; font: 700 clamp(16px, 1.2vw, 17px)/1.1 "Courier Prime", monospace; -webkit-tap-highlight-color: transparent; }
+  .pv-volver span { position: absolute; left: 4%; right: 4%; bottom: 15%; text-align: center; }
+  .pv-volver:focus-visible { outline: 2px dashed var(--ambar); outline-offset: 3px; }
+  /* las notas, sobre la calle de noche */
+  .pv-notas { position: relative; padding: 12svh 6vw 6svh; background: linear-gradient(rgba(11,18,32,.55), rgba(11,18,32,.75)), url(img/puesto/k2-borroso.webp) center / cover #0b1220;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(40px, 4vw, 56px) clamp(22px, 3vw, 44px); }
+  .pv-notas .papel { position: relative; padding: 2rem 1.7rem 1.7rem; }
+  .pv-notas .papel:nth-child(2n) { rotate: 1.1deg; } .pv-notas .papel:nth-child(2n+1) { rotate: -.8deg; }
+  .pv-notas h2 { font-size: clamp(24px, 2vw, 30px); line-height: 1.15; }
+  .pv-notas p { margin-top: .6rem; font-size: clamp(17px, 1.25vw, 19px); line-height: 1.5; }
+  .pv-enlaces { grid-column: 1 / -1; justify-self: center; display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; justify-content: center; padding: 1.6rem 1.8rem 1.4rem; rotate: -.5deg !important; }
+  .pv-enlaces a { color: #1b2130; font-weight: 700; font-size: clamp(17px, 1.25vw, 19px); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: #c98a2b; padding: .35rem 0; }
+  .pv-enlaces a:focus-visible { outline: 2px dashed #1b2130; outline-offset: 3px; }
+  .pv-fin { position: relative; padding: 2svh 6vw 8svh; background: #0b1220; display: flex; justify-content: center; }
+  .pv-fin .pv-volver { position: relative; left: auto; width: clamp(120px, 10vw, 140px); background-image: url(img/etiqueta-ambar-colgada.webp); aspect-ratio: 420 / 1006; }
+</style>
+</head>
+<body>
+<div class="recorrido">
+  <div class="ventana">
+    <div class="mundo" id="mundo">
+    <div class="set" id="set">
+      <div class="capa fondo" data-p="0.25"><img src="img/fondo.webp" alt="" decoding="async">
+        <div class="cielo" id="cielo">
+          <div class="nube" data-v="0.10" style="top:4%;width:30%"><img src="img/nube-1.webp" alt=""></div>
+          <div class="nube" data-v="0.16" style="top:18%;width:19%"><img src="img/nube-2.webp" alt=""></div>
+          <div class="nube" data-v="0.07" style="top:44%;width:22%"><img src="img/nube-3.webp" alt=""></div>
+        </div>
+        <button class="toque" data-obj="luna" aria-label="Soplar las nubes" data-en-aria="Blow the clouds away" style="left:57%;top:13%;width:20%;height:30%"></button>
+      </div>
+      <div class="oscuro" id="oscuro"></div>
+      <div class="capa fondo luces" data-p="0.25" id="luces"><img src="img/luces-0.webp" alt=""><img src="img/luces-1.webp" alt=""><img src="img/luces-2.webp" alt=""></div>
+      <div class="capa escritorio" data-p="0.6"><img src="img/escritorio.webp" alt="" decoding="async">
+        <div class="titere" id="titere"></div>
+        <div class="cajon-anim" id="cajonAnim"></div>
+        <div class="vapor" id="vapor"><img src="img/vapor.webp" alt=""></div>
+        <button class="toque" data-obj="lampara" aria-label="Apagar o encender la lámpara" data-en-aria="Turn the lamp off or on" style="left:16%;top:29%;width:14%;height:39%"></button>
+        <button class="toque" data-obj="pantalla" aria-label="Encender la pantalla" data-en-aria="Turn the screen on" style="left:32.5%;top:32%;width:21.5%;height:38%"></button>
+        <button class="toque" data-obj="taza" aria-label="La taza de café" data-en-aria="The coffee cup" style="left:55%;top:35%;width:11.5%;height:36%"></button>
+        <button class="toque" data-obj="robot" aria-label="El robot de las ideas" data-en-aria="The idea robot" style="left:76%;top:29%;width:12%;height:41%"></button>
+        <button class="toque" data-obj="cajon" aria-label="Abrir o cerrar el cajón" data-en-aria="Open or close the drawer" style="left:67.5%;top:84%;width:20.5%;height:16%"></button>
+        <a class="toque hoja-cv" data-obj="hoja" href="#" aria-label="Mi CV" data-en-aria="My résumé" style="left:75.6%;top:60.3%;width:14.6%;height:27%"></a>
+        <div class="sombra" id="sombra" aria-hidden="true"></div>
+        <div class="haku" id="haku" role="button" aria-label="Haku, toca para saludar" data-en-aria="Haku, tap to say hi"></div>
+      </div>
+      <div class="luz" id="luz"></div>
+      <div class="abeja" id="abeja"><img src="img/abeja.webp" alt=""></div>
+      <div class="capa frente planta" data-p="1.4"><img src="img/planta.webp" alt="" decoding="async"></div>
+      <div class="capa frente cortina" data-p="1.4" id="cortina"><img src="img/cortina.webp" alt="" decoding="async"></div>
+      <div class="capa escritorio destellos" data-p="0.6"><img class="base" src="img/escritorio.webp" alt="">
+        <i class="destello lampara" id="dLampara" style="left:25.8%;top:41.6%;width:12%;aspect-ratio:1"></i>
+        <i class="destello pantalla" id="dPantalla" style="left:43.2%;top:44%;width:30%;aspect-ratio:1.4"></i>
+        <i class="destello foco" id="dFoco" style="left:82%;top:35%;width:12%;aspect-ratio:1"></i>
+      </div>
+    </div>
+    <section class="cuarto" id="cuarto" aria-label="Proyectos, sobre mí y contacto" data-en-aria="Projects, about me and contact">
+      <div class="lienzo" id="lienzo"></div>
+      <div class="rotulos" id="rotulos"></div>
+    </section>
+    <div class="esquina" id="esquina"></div>
+    </div>
+    <div class="grano" id="grano"></div>
+    <div class="velo" id="velo"></div>
+    <div class="texto" id="texto">
+      <h1 class="titulo" id="titulo"><img src="img/titulo.webp" alt="Diego Benítez" style="left:0;width:100%"></h1>
+      <p class="tira maquina" data-en="Full Stack Developer · AI and websites with motion">Desarrollador Full Stack · IA y webs con movimiento</p>
+      <nav class="etiquetas" aria-label="Accesos" data-en-aria="Shortcuts">
+        <a class="etiqueta ambar maquina" href="#proyectos" id="irTrabajo"><span data-en="See work">Ver trabajo</span></a><a class="etiqueta maquina" href="CV-Diego-Benitez-ES.pdf" data-cv data-obj="cajon"><span>CV</span></a><a class="etiqueta maquina" href="mailto:skytotifama123@gmail.com"><span data-en="Email">Correo</span></a>
+      </nav>
+    </div>
+    <div class="ficha maquina" id="segundo">
+      <span class="num" data-en="No. 01 — the studio">N.º 01 — el estudio</span>
+      <h2 data-en="Every project is an object in this studio.">Cada proyecto es un objeto de este estudio.</h2>
+      <p data-en="Scroll down and the camera takes you from one to the next. Everything is paper and felt, and moves at 12 frames per second, like stop-motion.">Baja y la cámara te lleva de uno a otro. Todo es papel y fieltro, y se mueve a 12 cuadros por segundo, como el stop-motion.</p>
+    </div>
+    <div class="ficha ficha-cuarto maquina" id="fichaCuarto" aria-live="polite"></div>
+    <div class="velo-hoja" id="veloHoja"></div>
+    <a class="hoja-grande maquina" id="hojaGrande" href="CV-Diego-Benitez-ES.pdf" data-cv target="_blank" rel="noopener" aria-label="Abrir mi CV en PDF" data-en-aria="Open my résumé as a PDF"><img src="img/hoja-grande.webp" alt="" decoding="async"><span data-en="Open the PDF →">Abrir el PDF →</span></a>
+    <div class="pista" id="pista" data-en="Tap things · scroll and Haku walks">Toca las cosas · baja y Haku camina</div>
+    <a class="idioma maquina" id="idioma" href="?lang=en" lang="en" aria-label="Read this page in English">EN</a>
+  </div>
+</div>
+
+<div class="caso" id="caso" aria-hidden="true">
+  <div class="caso-scroll" id="casoScroll"></div>
+</div>
+<script src="casos/punto-de-venta.js"></script>
+<script src="casos/recepcionista-ia.js"></script>
+<script src="casos/crm-dental.js"></script>
+<script src="casos/yacontesto-web.js"></script>
+<script src="casos/laboratorio-de-mercados.js"></script>
+<script src="casos/minecraft-rcon-mcp.js"></script>
+<script src="casos/taller-claude.js"></script>
+<script src="casos/la-isla.js"></script>
+<script src="casos/deck-del-ipad.js"></script>
+<script src="casos/tierra-de-viajes.js"></script>
+<script>
+// ── medidas de las piezas (caja del recorte dentro de cada lienzo de 900×900) ──
+const CAJA = {"M4":[278,114,698,813],"M5":[280,114,697,814],"M6":[248,110,647,822],"M7":[246,108,632,830],"M8":[274,122,697,813],"M9":[231,87,696,811],"M10":[71,139,784,796],"M11":[70,139,784,794],"M12":[71,180,813,721],"M13":[258,106,700,816]};
+Object.assign(CAJA, {"W0": [43, 230, 832, 900], "W1": [54, 225, 829, 898], "W2": [59, 226, 859, 894], "W3": [62, 238, 853, 891], "W4": [55, 245, 848, 893], "W5": [45, 241, 853, 893], "W6": [37, 233, 851, 890], "W7": [30, 229, 849, 886], "W8": [24, 234, 850, 881], "W9": [25, 242, 853, 878], "W10": [28, 246, 849, 903], "W11": [33, 240, 842, 901], "S0": [93, 244, 882, 893], "S1": [93, 233, 887, 893], "S2": [92, 227, 873, 893], "S3": [93, 228, 860, 893], "S4": [92, 231, 855, 893], "S5": [102, 234, 856, 896], "S6": [121, 232, 869, 911], "S7": [136, 231, 882, 912], "S8": [147, 239, 872, 912], "S9": [150, 242, 852, 912], "S10": [147, 243, 831, 912], "S11": [130, 245, 801, 912], "S12": [102, 246, 782, 912], "S13": [83, 241, 781, 912], "S14": [85, 224, 776, 912], "S15": [84, 215, 732, 912], "S16": [83, 213, 700, 912], "S17": [82, 214, 692, 912]});
+// los cuadros de video (W = caminar, S = sentarse) viven en un lienzo de 1100 y se colocan todos con la caja de M4
+const REF_VIDEO = [378, 213, 797, 913], LIENZO_VIDEO = 1100;
+const esVideo = (p) => "WSDG".includes(p[0]);
+const POSES = Object.keys(CAJA).filter(p => p !== "M10" && p !== "M11");
+const LIENZO = 900;
+const PORTADA_VH = 2;          // la portada: los primeros dos altos de ventana de scroll
+const duermeMesa = () => false; // Haku ya no se duerme en la mesa: se duerme en su cama, al final del cuarto
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FINO = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1000px)").matches;   // PC con ratón: el set de los casos se traza nítido
+// los dos idiomas: cualquier texto puede ser una cadena o { es, en }; lo fijo del HTML trae su inglés en data-en
+const IDIOMA = document.documentElement.lang === "en" ? "en" : "es";
+const tr = (v) => (v == null ? "" : typeof v === "string" ? v : v[IDIOMA] ?? v.es ?? "");
+if (IDIOMA === "en") {
+  for (const e of document.querySelectorAll("[data-en]")) e.textContent = e.dataset.en;
+  for (const e of document.querySelectorAll("[data-en-aria]")) e.setAttribute("aria-label", e.dataset.enAria);
+  for (const e of document.querySelectorAll("[data-cv]")) e.setAttribute("href", "CV-Diego-Benitez-EN.pdf");
+  document.querySelector("#hojaGrande img").src = "img/hoja-grande-en.webp";      // la hoja trae su renglón escrito a máquina: en inglés, otra hoja
+  const i = document.getElementById("idioma"); i.textContent = "ES"; i.href = "?lang=es"; i.lang = "es"; i.setAttribute("aria-label", "Leer esta página en español");
+}
+const $ = (id) => document.getElementById(id);
+const set = $("set"), haku = $("haku"), luz = $("luz"), abeja = $("abeja"), grano = $("grano");
+const capas = [...document.querySelectorAll(".capa")];
+
+// las poses se cargan todas y se alternan con visibility. decoding="sync" en TODO cuadro de animación: Chrome en
+// Android difiere la decodificación de imágenes grandes («checker-imaging») y, con "async", pinta un cuadro vacío al
+// cambiar de pose (Haku parpadeaba en un Samsung, 2026-12-11). Los fondos fijos sí van en async.
+const img = {}, somb = {}, sombraEl = $("sombra");
+// línea de las patas de cada pose (el punto más bajo del cuadro): ahí toca la mesa
+const PIES = {"M10": 795, "M11": 793, "M12": 720, "M13": 815, "M4": 812, "M5": 813, "M6": 821, "M7": 829, "M8": 812, "M9": 810, "S0": 892, "S1": 892, "S10": 912, "S11": 912, "S12": 911, "S13": 911, "S14": 911, "S15": 911, "S16": 911, "S17": 912, "S2": 892, "S3": 892, "S4": 892, "S5": 896, "S6": 910, "S7": 911, "S8": 911, "S9": 912, "W0": 899, "W1": 897, "W10": 902, "W11": 901, "W2": 894, "W3": 890, "W4": 892, "W5": 892, "W6": 889, "W7": 884, "W8": 881, "W9": 877};
+for (const p of POSES) {
+  const i = new Image(); i.src = `img/haku-${p}.webp`; i.alt = ""; i.decoding = "sync";
+  haku.appendChild(i); img[p] = i;
+  const s = new Image(); s.src = `img/sombra-${p}.webp`; s.alt = ""; s.decoding = "sync";
+  sombraEl.appendChild(s); somb[p] = s;
+}
+const cuerpo = document.createElement("i"); cuerpo.className = "cuerpo"; haku.appendChild(cuerpo);
+Promise.all(POSES.map(p => img[p].decode().catch(() => {})));
+
+// ── secuencias largas de video (D = acostarse, dormir y despertar · G = saludar): llegan después de cargar,
+// recortadas a lo que ocupan; mientras no estén listas, Haku usa sus poses quietas de antes ──
+let SEQ = null, SEQ_LISTA = false;
+const D_DORMIDO = 44, D_FIN = 82, G_N = 30, RESPIRA = [36, 38, 40, 42, 44, 42, 40, 38];
+async function cargarSecuencias() {
+  try {
+    const sq = await (await fetch("img/secuencias.json")).json();
+    const nuevas = [];
+    for (const [k, q] of Object.entries(sq)) {
+      const [ox, oy, cw, ch] = q.rec;
+      q.pies.forEach((pie, n) => {
+        const nombre = k + n;
+        PIES[nombre] = pie; CAJA[nombre] = q.cajas[n];
+        const i = new Image(); i.alt = ""; i.decoding = "sync";
+        Object.assign(i.style, { left: ox / q.L * 100 + "%", top: oy / q.L * 100 + "%", width: cw / q.L * 100 + "%", height: ch / q.L * 100 + "%" });
+        i.src = `img/haku-${nombre}.webp`;
+        haku.insertBefore(i, cuerpo); img[nombre] = i;
+        const t = new Image(); t.alt = ""; t.decoding = "sync"; t.src = `img/sombra-${nombre}.webp`;
+        sombraEl.appendChild(t); somb[nombre] = t;
+        nuevas.push(i.decode().catch(() => {}), t.decode().catch(() => {}));
+      });
+    }
+    SEQ = sq;
+    await Promise.all(nuevas);
+    SEQ_LISTA = true;
+  } catch (e) { /* sin secuencias: se queda con las poses quietas */ }
+}
+addEventListener("load", () => setTimeout(cargarSecuencias, 2500));
+
+// ── el set cubre la ventana en 16:9, anclado abajo; en vertical se enfoca en el escritorio ──
+let W = 0, H = 0, vertical = false, panX = 0, escalaSet = 1;
+// en vertical la cámara sigue a Haku de lado (suave), sin salirse del set
+function metaPan() {
+  const vw = innerWidth, o = 0.46 * W, centro = o + ((x + 0.03) * W - o) * escalaSet;
+  return Math.min(0, Math.max(vw - W, vw / 2 - centro));
+}
+function medir() {
+  const vw = innerWidth, vh = innerHeight;
+  W = Math.max(vw, vh * 16 / 9); H = W * 9 / 16;
+  vertical = vw / vh < 1;
+  set.style.width = W + "px"; set.style.height = H + "px";
+  panX = vertical ? metaPan() : (vw - W) * 0.5;
+  set.style.left = "0px"; set.style.top = (vh - H) + "px";
+  set.style.translate = `${panX.toFixed(1)}px 0`;
+  colocar(true);
+}
+
+// ── Haku: x en fracción del set; el piso es la superficie del escritorio ──
+// medido en escritorio.webp: la tapa va de y 862 (fondo) a 995 (orilla); Haku pisa la franja libre de enfrente (y 980),
+// de la esquina izquierda (x 480: de pie, la cola no se sale de la mesa) a la taza (x 1500). En el set: y = 0.415 + y_img/2250, x = 0.37 + x_img/4000
+const CAPA_X = 0.37, CAPA_Y = 0.415;
+const PISO = 0.415 + 980 / 2250;
+const ALTO_SENTADO = 0.216; // a escala de la mesa: sentado, un poco más bajo que la lámpara y que el monitor
+const X0 = 0.37 + 480 / 4000, X1 = 0.37 + 1500 / 4000;
+const PASO_X = 0.0054;   // medido: la pata apoyada recorre 31 px del lienzo por cuadro
+const LAMPARA_X = 0.37 + 560 / 4000;   // la lámpara: la sombra de Haku se aleja de ella
+
+const W_N = 12, S_N = 18;
+let cuadroAnim = 0;
+let pose = "M4", poseVista = "", x = X0, mira = 1, temblor = [0, 0, 0], sentido = 1;
+function colocar() {
+  const sq = SEQ && (pose[0] === "D" || pose[0] === "G") ? SEQ[pose[0]] : null;
+  const v = esVideo(pose), c = sq ? sq.REF : v ? REF_VIDEO : CAJA[pose], real = CAJA[pose];
+  const escala = (ALTO_SENTADO * H) / (CAJA.M4[3] - CAJA.M4[1]) * (pose === "M12" ? 0.72 : 1);
+  const lado = (sq ? sq.L : v ? LIENZO_VIDEO : LIENZO) * escala;
+  const cx = (c[0] + c[2]) / 2 * escala, pie = PIES[pose] * escala;
+  haku.style.width = lado + "px"; haku.style.height = lado + "px";
+  const tx = (x - CAPA_X) * W - cx + temblor[0], ty = (PISO - CAPA_Y) * H - pie + temblor[1];
+  haku.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${temblor[2].toFixed(2)}deg) scaleX(${mira})`;
+  haku.style.transformOrigin = `${cx}px ${pie}px`;
+  if (pose !== poseVista) {      // solo se cambian dos imágenes por cuadro, no las 150
+    if (poseVista) { img[poseVista].classList.remove("ve"); somb[poseVista].classList.remove("ve"); }
+    img[pose].classList.add("ve"); somb[pose].classList.add("ve"); poseVista = pose;
+  }
+  // la sombra pisa la mesa (sin el temblor de giro) y se aleja de la lámpara
+  const d = (x - LAMPARA_X) * W, lejos = Math.min(1, Math.abs(d) / (0.25 * W));
+  sombraEl.style.width = lado + "px"; sombraEl.style.height = lado + "px";
+  sombraEl.style.transform = `translate3d(${(tx - temblor[0] + Math.sign(d) * (0.004 * W) * (1 - lejos * 0.5)).toFixed(1)}px, ${(ty - temblor[1]).toFixed(1)}px, 0) scaleX(${mira})`;
+  sombraEl.style.transformOrigin = `${cx}px ${pie}px`;
+  sombraEl.style.opacity = (0.95 - lejos * 0.3).toFixed(2);
+  // (el brillo cálido cerca de la lámpara lo da la capa .luz, que queda encima de Haku: un filter por cuadro trababa el iPad)
+  // solo el cuerpo visible recibe el toque (la caja del lienzo tapaba la lámpara)
+  cuerpo.style.left = real[0] * escala + "px"; cuerpo.style.top = real[1] * escala + "px";
+  cuerpo.style.width = (real[2] - real[0]) * escala + "px"; cuerpo.style.height = (real[3] - real[1]) * escala + "px";
+}
+
+// ── el reloj único: 12 cuadros por segundo (stop-motion «en doses») ──
+const FPS = 12, PASO = 1000 / FPS;
+let ultimo = 0, tick = 0, estado = "sentado", hasta = 0, guion = [], quietoDesde = performance.now();
+let progreso = 0, velocidad = 0, ultimoScroll = 0, yAnt = scrollY;
+// scroll «clean» (regla de Diego, 2026-12-11): la cámara no lee scrollY directo sino yS, que lo alcanza con inercia
+// (~0.1 s) a los cuadros de la pantalla. Los personajes siguen en su reloj de 12 cuadros por segundo.
+let yS = scrollY, ySult = 0, ySvivo = false;
+const azar = (a, b) => a + Math.random() * (b - a);
+
+function siguienteGesto(ahora) {
+  // poses de reposo, cada una con su duración en cuadros
+  const r = Math.random();
+  if (r < 0.45) guion = [["M5", 2], ["M4", 1]];                         // parpadeo
+  else if (r < 0.62) guion = [["M6", 18], ["M5", 2], ["M4", 2]];        // mira a un lado
+  else if (r < 0.79) guion = [["M7", 18], ["M4", 2]];                   // mira al otro
+  else if (r < 0.92) guion = [["M9", 14], ["M4", 2]];                   // oreja y cabeza ladeada
+  else guion = [["M8", 14], ["M5", 3], ["M4", 2]];                      // bostezo
+  hasta = ahora + azar(1600, 3400);
+}
+
+function cuadro(ahora) {
+  tick++;
+  // temblor de stop-motion: cada cuadro el títere «se vuelve a fotografiar»
+  temblor = quieto ? [0, 0, 0] : [azar(-0.6, 0.6), azar(-0.5, 0.5), azar(-0.35, 0.35)];
+
+  // ── Haku camina a donde lo manda el scroll, a SU paso: cada cuadro avanza lo que dan sus patas ──
+  const meta = X0 + Math.min(1, progreso / 0.9) * (X1 - X0);
+  const falta = meta - x, lejos = Math.abs(falta) > PASO_X * 1.5;
+  const despertar = () => { estado = "despierta"; cuadroAnim = (D_DORMIDO + 1) * 2; };
+  if (estado === "saluda") {
+    if (pose[0] === "G") {                          // el saludo del video, de dos en dos (6 fotos por segundo)
+      const n = cuadroAnim >> 1; cuadroAnim++;
+      if (n >= G_N) { estado = "sentado"; pose = "M4"; hasta = ahora + 1200; } else pose = "G" + n;
+    } else if (ahora > hasta) { estado = "sentado"; pose = "M4"; hasta = ahora + 1200; }
+  } else if (estado === "acuesta") {               // se echa y se hace bolita; si lo despiertan a medias, se levanta al revés
+    if (lejos || !duermeMesa()) sentido = -1;
+    const n = cuadroAnim >> 1; cuadroAnim += sentido;
+    if (n > D_DORMIDO) { estado = "duerme"; cuadroAnim = 0; }
+    else if (cuadroAnim < 0) { estado = "sentado"; pose = "M4"; hasta = ahora + 900; }
+    else pose = "D" + n;
+  } else if (estado === "despierta") {             // abre los ojos, bosteza, se estira y se sienta
+    const n = cuadroAnim >> 1; cuadroAnim++;
+    if (n > D_FIN) { estado = "sentado"; pose = "M4"; hasta = ahora + 900; } else pose = "D" + n;
+  } else if (estado === "sentado" || estado === "duerme") {
+    if (estado === "duerme" && pose[0] === "D" && (lejos || !duermeMesa())) despertar();
+    else if (lejos) { estado = "levanta"; cuadroAnim = S_N - 1; mira = falta > 0 ? 1 : -1; guion = []; }
+    else if (estado === "sentado" && duermeMesa()) {
+      mira = 1; guion = [];
+      if (SEQ_LISTA) { estado = "acuesta"; cuadroAnim = 0; sentido = 1; pose = "D0"; }
+      else { estado = "duerme"; pose = "M12"; }
+    }
+    else if (estado === "duerme" && !duermeMesa()) { estado = "sentado"; pose = "M4"; }
+    else if (estado === "duerme" && pose[0] === "D") { pose = "D" + RESPIRA[Math.floor(tick / 3) % RESPIRA.length]; }
+    else if (estado === "sentado") {
+      if (guion.length) { const g = guion[0]; pose = g[0]; if (--g[1] <= 0) guion.shift(); }
+      else if (ahora > hasta && !quieto) siguienteGesto(ahora);
+    }
+  }
+  if (estado === "levanta") {                       // la sentada al revés, de dos en dos: se pone de pie rápido
+    pose = "S" + cuadroAnim; cuadroAnim -= 2;
+    if (cuadroAnim < 0) { estado = "camina"; cuadroAnim = 0; }
+  } else if (estado === "camina") {
+    if (!lejos) { estado = "sienta"; cuadroAnim = 0; }
+    else {
+      mira = falta > 0 ? 1 : -1;
+      pose = "W" + (cuadroAnim % W_N); cuadroAnim++;
+      x += mira * PASO_X;
+    }
+  }
+  if (estado === "sienta") {
+    if (lejos) { estado = "levanta"; cuadroAnim = Math.min(cuadroAnim, S_N - 1); mira = falta > 0 ? 1 : -1; }
+    else {
+      pose = "S" + cuadroAnim; cuadroAnim++;
+      if (cuadroAnim >= S_N) {
+        estado = "sentado"; pose = "M4"; mira = 1; hasta = ahora + 900;
+        if (duermeMesa() && !SEQ_LISTA) { estado = "duerme"; pose = "M12"; }   // con las secuencias, se acuesta en el siguiente cuadro
+      }
+    }
+  }
+  if (esVideo(pose)) temblor = [temblor[0] * 0.5, temblor[1] * 0.5, temblor[2] * 0.5];   // el video ya trae su vida
+  colocar();
+
+  // la lámpara titila apenas, el grano de la película cambia cada cuadro
+  luz.style.opacity = quieto ? 1 : azar(0.82, 1).toFixed(2);
+  grano.style.transform = `translate3d(${azar(-60, 60).toFixed(0)}px, ${azar(-60, 60).toFixed(0)}px, 0)`;
+  volar(ahora);
+  objetos();
+  papeles();
+  lamparaCuadro(ahora);
+  cajonCuadro();
+  hojaCuadro();
+  cuartoCuadro();
+}
+// ── la hoja viene a la cámara: 9 cuadros desde donde asoma en el cajón hasta el centro, y de regreso ──
+const hojaGrande = document.getElementById("hojaGrande"), veloHoja = document.getElementById("veloHoja");
+const HOJA_N = 9;
+let hojaI = 0, hojaEspera = 0, hojaDe = null;
+function hojaCuadro() {
+  const abierta = cajonI === CAJON_N && cajonDir === 0;
+  if (abierta && hojaI === 0 && hojaEspera < 5) { hojaEspera++; return; }      // primero se ve salir del cajón
+  if (!abierta) hojaEspera = 0;
+  const meta = abierta ? HOJA_N : 0;
+  if (hojaI === meta) return;
+  if (hojaI === 0) { const r = document.querySelector(".hoja-cv").getBoundingClientRect(); hojaDe = [r.left, r.top, r.width]; }
+  hojaI += meta > hojaI ? 1 : -2;
+  hojaI = Math.max(0, Math.min(HOJA_N, hojaI));
+  const k0 = hojaI / HOJA_N, k = k0 * k0 * (3 - 2 * k0);
+  const vw = innerWidth, vh = innerHeight;
+  const ancho = Math.min(vw * 0.86, vh * 0.8 * 900 / 1092);
+  const x1 = (vw - ancho) / 2, y1 = (vh - ancho * 1092 / 900) / 2;
+  const x = hojaDe[0] + (x1 - hojaDe[0]) * k, y = hojaDe[1] + (y1 - hojaDe[1]) * k, w = hojaDe[2] + (ancho - hojaDe[2]) * k;
+  const giro = (1 - k) * -6 + Math.sin(k * Math.PI) * 4 + (quieto ? 0 : azar(-0.4, 0.4));
+  hojaGrande.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${giro.toFixed(2)}deg) scale(${(w / 900).toFixed(4)})`;
+  hojaGrande.classList.toggle("ver", hojaI > 0);
+  veloHoja.style.opacity = (0.55 * k).toFixed(3);
+  veloHoja.style.pointerEvents = hojaI > 0 ? "auto" : "none";
+}
+// tocar fuera de la hoja la guarda en el cajón
+document.getElementById("veloHoja").addEventListener("click", () => { if (cajonI === CAJON_N) tocar("cajon"); });
+
+// ── el cajón: 19 cuadros de Blender; se abre de un tirón, la hoja del CV sube; otro toque lo cierra ──
+const CAJON_N = 19, cajonAnim = document.getElementById("cajonAnim"), cortina = document.getElementById("cortina");
+let cajonImgs = null, cajonI = 0, cajonDir = 0, cajonVisible = -1, cortinaK = 0;
+function cargarCajon() {
+  if (cajonImgs) return;
+  cajonImgs = [];
+  for (let i = 1; i <= CAJON_N; i++) {
+    const img = new Image();
+    img.alt = ""; img.decoding = "sync";
+    img.src = `img/cajon-${String(i).padStart(2, "0")}.webp`;
+    cajonAnim.appendChild(img); cajonImgs.push(img);
+  }
+}
+addEventListener("load", () => setTimeout(cargarCajon, 1500));
+function cajonCuadro() {
+  if (cajonDir) {
+    cajonI += cajonDir;
+    if (cajonI >= CAJON_N) { cajonI = CAJON_N; cajonDir = 0; }
+    if (cajonDir < 0 && cajonI <= 4) { cajonI = 0; cajonDir = 0; }   // al cerrar, el tirón del principio sobra
+  }
+  const v = (hojaI > 0 && cajonI === CAJON_N ? 10 : cajonI) - 1;   // con la hoja al frente, el cajón queda abierto y sin hoja
+  if (cajonImgs && v !== cajonVisible) {
+    if (cajonVisible >= 0) cajonImgs[cajonVisible].classList.remove("ver");
+    if (v >= 0) cajonImgs[v].classList.add("ver");
+    cajonVisible = v;
+  }
+  set.classList.toggle("cajon-abierto", cajonI === CAJON_N);
+  const zm = (cajonI > 0 && cajonDir >= 0) || cajonI === CAJON_N ? 1 : 0;
+  if (zm !== zoomMeta) { zoomMeta = zm; pista.style.opacity = zm || progreso > 0.05 ? 0 : 1; }
+  // la cortina se corre para dejar ver el cajón (a saltos, como la movería un animador) y vuelve al cerrarlo
+  const meta = (cajonI > 0 && cajonDir >= 0) || cajonI === CAJON_N ? 1 : 0;
+  if (cortinaK !== meta) {
+    cortinaK = meta > cortinaK ? Math.min(1, cortinaK + 0.17) : Math.max(0, cortinaK - 0.2);
+    const k = cortinaK * cortinaK * (3 - 2 * cortinaK), t = quieto || k === 0 || k === 1 ? 0 : azar(-0.6, 0.6);
+    // translate/rotate sueltos: no pisan el transform de paralaje que pone camara()
+    cortina.style.translate = k ? `${(k * 72 + t).toFixed(1)}% 0` : "";
+    cortina.style.rotate = k ? `${(k * 2.2).toFixed(2)}deg` : "";
+  }
+}
+
+// ── la abeja cruza de vez en cuando, también a 12 fps ──
+let vuelo = null, proximoVuelo = performance.now() + 2500;
+function volar(ahora) {
+  if (quieto) return;
+  if (!vuelo && ahora > proximoVuelo) vuelo = { t0: ahora, dur: azar(4200, 5600), y: azar(0.18, 0.42) };
+  if (!vuelo) return;
+  const k = (ahora - vuelo.t0) / vuelo.dur;
+  if (k >= 1) { vuelo = null; abeja.style.opacity = 0; proximoVuelo = ahora + azar(6000, 11000); return; }
+  const bx = (1.05 - k * 1.15) * W, by = (vuelo.y + Math.sin(k * Math.PI * 5) * 0.035) * H;
+  abeja.style.opacity = 1;
+  abeja.style.transform = `translate3d(${bx.toFixed(0)}px, ${by.toFixed(0)}px, 0) rotate(${(Math.sin(k * 30) * 6).toFixed(1)}deg) scaleY(${tick % 2 ? 1 : 0.94})`;
+}
+
+// ── la cámara (suave, a la frecuencia de la pantalla): avanza hacia el escritorio con el scroll ──
+const texto = $("texto"), segundo = $("segundo"), pista = $("pista");
+function camara() {
+  progreso = Math.min(1, Math.max(0, yS / (PORTADA_VH * innerHeight)));
+  if (typeof cuartoScroll === "function") cuartoScroll();
+  const p = quieto ? 0 : progreso;
+  escalaSet = 1 + p * 0.22;
+  aplicarSet();
+  for (const c of capas) c.style.transform = `translate3d(0, ${(-p * 3 * +c.dataset.p).toFixed(2)}%, 0)`;
+  textoBase = Math.max(0, 1 - p * 3);
+  opacidadTexto();
+  texto.style.transform = `translate3d(0, ${(-p * 120).toFixed(1)}px, 0)`;
+  const s = Math.min(1, Math.max(0, (p - 0.35) * 4)) * (1 - Math.min(1, Math.max(0, (p - 0.88) * 10)));
+  segundo.style.opacity = s.toFixed(3);
+  fichaY = (1 - s) * 24;
+  pista.style.opacity = p > 0.05 || zoomMeta ? 0 : 1;
+}
+// acercamiento al cajón: la cámara se mete hasta dejar el cajón y la hoja enteros en pantalla,
+// pegada al borde de abajo y sin enseñar nunca lo que hay fuera del set
+let zoomK = 0, zoomMeta = 0, textoBase = 1;
+// con la cámara en el cajón, el título y las etiquetas se hacen a un lado (vuelven al cerrarlo)
+function opacidadTexto() {
+  const k = zoomK * zoomK * (3 - 2 * zoomK);
+  texto.style.opacity = (textoBase * (1 - 0.88 * k)).toFixed(3);
+  texto.style.pointerEvents = k > 0.5 || textoBase < 0.15 ? "none" : "";
+}
+const ZOOM = 0.3, FX = 0.86, OX = 0.46, OY = 0.80;   // FX: centro del cajón en el set; OX/OY = transform-origin del set
+function aplicarSet() {
+  const e = escalaSet;
+  if (!zoomK) { set.style.transform = `scale(${e.toFixed(4)})`; return; }
+  const vw = innerWidth, vh = innerHeight, Ox = OX * W, Oy = OY * H, s1 = e * (1 + ZOOM);
+  let tx = (vertical ? 0.5 : 0.62) * vw - panX - Ox - s1 * (FX * W - Ox);
+  const izq = panX + Ox + tx - s1 * Ox, L = Math.min(0, Math.max(vw - s1 * W, izq));
+  tx += L - izq;
+  const ty = (H - Oy) * (1 - s1);                       // el borde de abajo del set queda en el de la ventana
+  const k = zoomK * zoomK * (3 - 2 * zoomK), sc = e * (1 + ZOOM * k);
+  set.style.transform = `translate3d(${(tx * k).toFixed(1)}px, ${(ty * k).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+}
+addEventListener("scroll", () => {
+  const ahora = performance.now();
+  velocidad = (scrollY - yAnt) / Math.max(1, ahora - ultimoScroll);
+  yAnt = scrollY; ultimoScroll = ahora;
+  if (!ySvivo) { ySvivo = true; ySult = 0; requestAnimationFrame(scrollFluido); }
+}, { passive: true });
+function scrollFluido(t) {
+  const dt = ySult ? Math.min(64, t - ySult) : 16; ySult = t;
+  const meta = scrollY;
+  yS = quieto ? meta : yS + (meta - yS) * (1 - Math.exp(-dt / 110));
+  if (Math.abs(meta - yS) < 0.3) yS = meta;
+  camara();
+  if (yS !== meta) requestAnimationFrame(scrollFluido); else ySvivo = false;
+}
+addEventListener("resize", () => { medir(); escalaTitere(); camara(); });
+
+cuerpo.addEventListener("pointerdown", () => {
+  if (estado !== "sentado") return;               // dormido o caminando no se interrumpe
+  guion = [];
+  if (SEQ_LISTA) { estado = "saluda"; cuadroAnim = 0; pose = "G0"; mira = 1; }
+  else { estado = "saluda"; pose = "M13"; hasta = performance.now() + 1100; }
+  colocar();
+});
+
+
+// ── objetos que se tocan: todo responde, y todo a 12 cuadros por segundo ──
+const oscuro = $("oscuro"), luces = [...document.querySelectorAll("#luces img")];
+const dLampara = $("dLampara"), dPantalla = $("dPantalla"), dFoco = $("dFoco");
+let lampara = true, parpadeo = [], encima = null;
+const pulso = { pantalla: 0, robot: 0 };   // cuadros que le quedan al brillo
+const titila = [0.15, 0.25, 0.1];
+function reacciona(lado) {
+  if (estado !== "sentado") return;
+  guion = [[lado < 0 ? "M6" : "M7", 12], ["M5", 2], ["M4", 2]]; hasta = performance.now() + 2600;
+}
+function objetos() {
+  // la lámpara se prende o se apaga «en doses»: titubea dos cuadros antes de quedarse
+  if (parpadeo.length) lampara = parpadeo.shift();
+  const enc = encima;
+  oscuro.style.display = lampara ? "none" : "block"; oscuro.style.opacity = lampara ? 0 : 0.5;
+  set.classList.toggle("apagada", !lampara);
+  luz.style.display = lampara ? "" : "none";
+  dLampara.style.opacity = 0;
+  // las ventanas del pueblo: cada grupo titila por su lado; con la lámpara apagada se ven más
+  for (let i = 0; i < 3; i++) {
+    if (Math.random() < 0.06) titila[i] = azar(0.0, 0.35);
+    luces[i].style.opacity = quieto ? 0.15 : (titila[i] + (lampara ? 0 : 0.55)).toFixed(2);
+  }
+  // pantalla y foco: un pulso al tocarlos; con la lámpara apagada iluminan el cuarto
+  for (const k of ["pantalla", "robot"]) if (pulso[k] > 0) pulso[k]--;
+  const brilloP = Math.max(pulso.pantalla > 0 ? (pulso.pantalla % 3 ? 1 : 0.55) : 0, lampara ? 0 : 0.7, enc === "pantalla" ? 0.45 : 0);
+  const brilloF = Math.max(pulso.robot > 0 ? (pulso.robot % 2 ? 1 : 0.6) : 0, lampara ? 0 : 0.6, enc === "robot" ? 0.5 : 0);
+  dPantalla.style.opacity = brilloP; dFoco.style.opacity = brilloF;
+}
+const LADO = { lampara: -1, pantalla: -1, taza: 1, robot: 1, cajon: 1, luna: 1 };
+function tocar(obj) {
+  if (obj === "lampara") asiente = [[3, 8, 14], [6, 14, 24], [6, 14, 26], [4, 9, 16], [1, 3, 6]];
+  if (obj === "lampara") parpadeo = lampara ? [false, true, false, false] : [true, false, true, true];
+  if (obj === "pantalla") pulso.pantalla = 18;
+  if (obj === "robot") pulso.robot = 14;
+  if (obj === "luna") rafaga = 22;
+  if (obj === "taza") bocanada = 14;
+  if (obj === "cajon") {
+    cargarCajon();
+    cajonDir = (cajonI === CAJON_N || cajonDir > 0) ? -1 : 1;
+    if (quieto) { cajonI = cajonDir > 0 ? CAJON_N : 0; cajonDir = 0; }
+  }
+  reacciona(LADO[obj] ?? 1);
+  objetos();
+}
+// «Ver trabajo» baja hasta la repisa (la primera parada del cuarto)
+document.getElementById("irTrabajo").addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: (PORTADA_VH + 1.02) * innerHeight, behavior: quieto ? "auto" : "smooth" }); });
+// la etiqueta «CV» no repite al cajón: ES el cajón (sin JavaScript el enlace lleva directo al PDF)
+document.querySelector('.etiqueta[data-obj="cajon"]').addEventListener("click", (e) => {
+  e.preventDefault();
+  if (cajonI !== CAJON_N && cajonDir <= 0) tocar("cajon");
+});
+for (const b of document.querySelectorAll(".toque")) {
+  b.addEventListener("click", () => tocar(b.dataset.obj));
+  // realce inmediato al pasar el ratón (sin esperar al siguiente cuadro)
+  b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { encima = b.dataset.obj; objetos(); } });
+  b.addEventListener("pointerleave", () => { encima = null; objetos(); });
+}
+abeja.addEventListener("pointerdown", () => {
+  if (!vuelo) return;
+  const ahora = performance.now(), k = (ahora - vuelo.t0) / vuelo.dur;
+  vuelo.dur = Math.max(900, (ahora - vuelo.t0) / Math.max(k, 0.01) * 0.35);   // sale disparada
+  vuelo.t0 = ahora - k * vuelo.dur; reacciona(1);
+});
+
+// ── papel: título en letras sueltas, etiquetas que cuelgan, ficha, nubes y vapor (todo al reloj de 12 fps) ──
+const LETRAS = {"ancho": 1400, "alto": 294, "letras": [[0, 185], [165, 254], [237, 355], [326, 485], [450, 618], [618, 761], [746, 867], [858, 983], [978, 1054], [1034, 1133], [1106, 1240], [1218, 1400]]};
+const titulo = $("titulo"), letras = [];
+titulo.innerHTML = "";
+titulo.setAttribute("aria-label", "Diego Benítez");
+LETRAS.letras.forEach(([x0, x1], i) => {
+  const s = document.createElement("span"); s.className = "letra"; s.setAttribute("aria-hidden", "true");
+  s.style.left = (x0 / LETRAS.ancho * 100) + "%"; s.style.width = ((x1 - x0) / LETRAS.ancho * 100) + "%";
+  const im = new Image(); im.src = `img/letra-${i}.webp`; im.alt = ""; im.draggable = false; s.appendChild(im);
+  titulo.appendChild(s);
+  const l = { el: s, giro: azar(-2.2, 2.2), y: 0, salto: [], puesta: false, giroSalto: 0 };
+  s.addEventListener("pointerdown", () => { l.salto = [-10, -18, -21, -17, -9, -2, 2, 0]; l.giroSalto = azar(-9, 9); reacciona(-1); });
+  letras.push(l);
+});
+let letraSig = 0;
+const etiquetas = [...document.querySelectorAll(".etiqueta")].map((el, i) => {
+  const e = { el, base: [-3, 2.5, -1.5][i] || 0, ang: 0, vel: 0, fase: i * 1.7, encima: false };
+  el.addEventListener("pointerenter", (ev) => { if (ev.pointerType === "mouse") { e.vel += 2.2; e.encima = true; papelesAhora(); } });
+  el.addEventListener("pointerleave", () => { e.encima = false; });
+  el.addEventListener("pointerdown", () => { e.vel += 4.5; });
+  return e;
+});
+const ficha = $("segundo"); let fichaY = 24;
+const nubes = [...document.querySelectorAll(".nube")].map((el, i) => ({ el, v: +el.dataset.v, x: [8, 52, 74][i] || 0 }));
+let rafaga = 0;
+const vapor = $("vapor"); let vaporCuadro = 0, bocanada = 0;
+const VAPOR = [[1, 0, 1], [1, 0, 1], [1, 0, 1], [-1, 5, 1.03], [-1, 5, 1.03], [-1, 5, 1.03], [1, -4, 1.06], [1, -4, 1.06], [1, -4, 1.06], [-1, -2, 0.98], [-1, -2, 0.98], [-1, -2, 0.98]];
+
+function papelesAhora() {
+  for (const e of etiquetas) {
+    const a = e.base + e.ang + (e.encima ? -4 : 0);
+    e.el.style.transform = `rotate(${a.toFixed(2)}deg)`;
+  }
+}
+function papeles() {
+  // las letras se pegan una por cuadro y luego «hierven» apenas, como el papel fotografiado cuadro a cuadro
+  if (letraSig < letras.length && tick > 4) { letras[letraSig].puesta = true; letras[letraSig].y = -12; letraSig++; }
+  for (const l of letras) {
+    if (!l.puesta) { l.el.style.opacity = 0; continue; }
+    l.el.style.opacity = 1;
+    let y = l.y, g = l.giro;
+    if (l.y < 0) l.y = Math.min(0, l.y + 6);
+    if (l.salto.length) { y = l.salto.shift(); g += l.giroSalto * (y / -21); }
+    if (!quieto && tick % 2 === 0) g += azar(-0.25, 0.25);
+    l.el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotate(${g.toFixed(2)}deg)`;
+  }
+  // las etiquetas: un péndulo con fricción; se mecen un poco solas, como con el aire de la ventana
+  for (const e of etiquetas) {
+    const aire = quieto ? 0 : Math.sin(tick * 0.09 + e.fase) * 0.12;
+    e.vel += -e.ang * 0.18 + aire; e.vel *= 0.86; e.ang += e.vel;
+  }
+  papelesAhora();
+  // la ficha queda un poquito chueca y tiembla un pelo cada dos cuadros
+  const fg = -1.2 + (quieto || tick % 2 ? 0 : azar(-0.2, 0.2));
+  ficha.style.transform = `translate3d(0, ${fichaY.toFixed(1)}px, 0) rotate(${fg.toFixed(2)}deg)`;
+  // nubes: avanzan a saltitos; con una ráfaga (tocar la luna) corren
+  if (rafaga > 0) rafaga--;
+  const empuje = quieto ? 0 : 1 + (rafaga > 0 ? 9 * Math.min(1, rafaga / 8) : 0);
+  for (const n of nubes) {
+    n.x += n.v * empuje; if (n.x > 104) n.x = -34;
+    n.el.style.transform = `translate3d(${(n.x / 100 * cielo.clientWidth).toFixed(1)}px, 0, 0)`;
+  }
+  // vapor: cuatro «dibujos» de lana sostenidos tres cuadros cada uno; una bocanada al tocar la taza
+  if (!quieto) vaporCuadro = (vaporCuadro + 1) % VAPOR.length;
+  const [sx, sk, sy] = VAPOR[vaporCuadro];
+  if (bocanada > 0) bocanada--;
+  const b = bocanada > 0 ? Math.sin((1 - bocanada / 14) * Math.PI) : 0;
+  vapor.style.transform = `translateY(${(-b * 30).toFixed(1)}%) scale(${(sx * (1 + b * 0.5)).toFixed(3)}, ${(sy * (1 + b * 0.7)).toFixed(3)}) skewX(${sk}deg)`;
+  vapor.style.opacity = (0.82 + b * 0.18).toFixed(2);
+}
+const cielo = $("cielo");
+
+// ── la lámpara es un títere de cartón con tres remaches: mira a Haku (o a tu cursor), asiente al tocarla ──
+const LAMP = {"brazo1": {"w": 242, "h": 194, "pins": [[212.8, 164.3], [32.2, 40.9]]}, "brazo2": {"w": 304, "h": 71, "pins": [[55.9, 23.6], [279.5, 21.5]]}, "cabeza": {"w": 227, "h": 234, "pins": [[17.2, 76.5], [129.4, 159.1]]}};
+const P0 = [482, 828];                                   // remache de la base (px del escritorio de 2400)
+const R0 = [38.9, -90.2, 51.3];                          // ángulos que reproducen la pose original
+const titere = $("titere");
+// un solo lienzo (una sola capa) donde se dibujan las tres piezas: más barato que tres capas que giran
+const ORIGEN = [200, 140], LW = 700, LH = 820;
+const lienzo = document.createElement("canvas"); lienzo.width = LW; lienzo.height = LH;
+lienzo.style.cssText = `position:absolute;left:${ORIGEN[0]}px;top:${ORIGEN[1]}px;width:${LW}px;height:${LH}px`;
+titere.appendChild(lienzo);
+const ctx = lienzo.getContext("2d");
+const imgL = {};
+for (const n of ["brazo1", "brazo2", "cabeza"]) { const im = new Image(); im.src = `img/lampara-${n}.webp`; imgL[n] = im; im.decode?.().then(() => { firmaLamp = ""; }).catch(() => {}); }
+const rad = (g) => g * Math.PI / 180;
+function dibujarLampara(r) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, LW, LH);
+  ctx.translate(P0[0] - ORIGEN[0], P0[1] - ORIGEN[1]);
+  const pz = (n, giro) => { const d = LAMP[n]; ctx.rotate(rad(giro)); ctx.translate(-d.pins[0][0], -d.pins[0][1]); if (imgL[n].complete) ctx.drawImage(imgL[n], 0, 0, d.w, d.h); };
+  pz("brazo1", r[0]); ctx.translate(...LAMP.brazo1.pins[1]);
+  pz("brazo2", r[1]); ctx.translate(...LAMP.brazo2.pins[1]);
+  pz("cabeza", r[2]);
+  const [fx, fy] = LAMP.cabeza.pins[1];
+  if (lampara) {
+    const g = ctx.createRadialGradient(fx, fy, 0, fx, fy, 150);
+    const a = encima === "lampara" ? 0.75 : 0.5;
+    g.addColorStop(0, `rgba(255,214,140,${a})`); g.addColorStop(0.45, `rgba(245,180,85,${a * 0.3})`); g.addColorStop(1, "rgba(245,180,85,0)");
+    ctx.fillStyle = g; ctx.fillRect(fx - 150, fy - 150, 300, 300);
+  } else {
+    const g = ctx.createRadialGradient(fx, fy, 0, fx, fy, 55);
+    g.addColorStop(0, "rgba(52,40,32,.85)"); g.addColorStop(0.6, "rgba(52,40,32,.55)"); g.addColorStop(1, "rgba(52,40,32,0)");
+    ctx.fillStyle = g; ctx.fillRect(fx - 55, fy - 55, 110, 110);
+  }
+}
+let ang = [0, 0, 0], asiente = [], cursorX = null, cursorHasta = 0, temblorLamp = [0, 0, 0], firmaLamp = "";
+const lectura = { capaX: 0, capaAncho: 1, hakuX: 0 };
+function leer() {
+  const k = titere.parentElement.getBoundingClientRect(), h = cuerpo.getBoundingClientRect();
+  lectura.capaX = k.left; lectura.capaAncho = k.width; lectura.hakuX = h.left + h.width / 2;
+}
+addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { cursorX = e.clientX; cursorHasta = performance.now() + 2500; } }, { passive: true });
+function escalaTitere() { titere.style.transform = `scale(${(titere.parentElement.clientWidth / 2400).toFixed(5)})`; }
+function lamparaCuadro(ahora) {
+  // a quién mira: al cursor si se mueve, si no a Haku (posiciones leídas al inicio del cuadro, antes de escribir)
+  const focoX = lectura.capaX + lectura.capaAncho * (669 / 2400), kx = { width: lectura.capaAncho };
+  const objetivo = cursorX !== null && ahora < cursorHasta ? cursorX : lectura.hakuX;
+  const d = Math.max(-1, Math.min(1, (objetivo - focoX) / (kx.width * 0.5)));
+  let meta = [d * -4, d * 6, d * 22 - Math.abs(d) * 6];
+  if (!lampara) meta = [meta[0] + 6, meta[1] + 10, meta[2] + 24];          // apagada: se agacha y «duerme»
+  if (asiente.length) { const a = asiente.shift(); meta = [meta[0] + a[0], meta[1] + a[1], meta[2] + a[2]]; }
+  for (let i = 0; i < 3; i++) ang[i] += (meta[i] - ang[i]) * 0.38;
+  // el temblor del stop-motion cada dos cuadros; si nada cambió no se toca el DOM
+  if (tick % 2 === 0 && !quieto) temblorLamp = [azar(-0.3, 0.3), azar(-0.3, 0.3), azar(-0.4, 0.4)];
+  const t = temblorLamp;
+  const firma = ang.map((a, i) => (a + t[i]).toFixed(1)).join() + lampara + encima;
+  if (firma === firmaLamp) return; firmaLamp = firma;
+  dibujarLampara([R0[0] + ang[0] + t[0], R0[1] + ang[1] + t[1], R0[2] + ang[2] + t[2]]);
+}
+
+function bucle(ahora) {
+  if (zoomK !== zoomMeta) {
+    zoomK += (zoomMeta - zoomK) * (quieto ? 1 : 0.06);
+    if (Math.abs(zoomMeta - zoomK) < 0.002) zoomK = zoomMeta;
+    aplicarSet(); opacidadTexto();
+  }
+  if (vertical) { panX += (metaPan() - panX) * 0.08; set.style.translate = `${panX.toFixed(1)}px 0`; }
+  if (ahora - ultimo >= PASO) { ultimo = ahora - ((ahora - ultimo) % PASO); leer(); cuadro(ahora); }
+  requestAnimationFrame(bucle);
+}
+
+// ══ el cuarto (fase 3): la cámara sale del escritorio a la derecha y recorre la repisa fila por fila,
+// luego el corcho («Sobre mí») y el contacto, donde Haku se duerme en su cama ══
+const CU_W = 2900, CU_H = 1000;
+const REPISA = [170, 70, 433, 840], FILAS = [0.338, 0.528, 0.71, 0.89], COL = [0.165, 0.885];   // medidas en la repisa NB3 (2026-12-11)
+const CASO = (slug) => "#" + slug;
+const PROY = [
+  [["P01", "recepcionista-ia", { es: "Recepcionista con IA", en: "AI receptionist" }, { es: "Contesta por WhatsApp a los pacientes de una clínica dental y les agenda su cita.", en: "Answers a dental clinic’s patients on WhatsApp and books their appointments." }],
+   ["P02", "crm-dental", { es: "CRM dental", en: "Dental CRM" }, { es: "Agenda, pacientes, presupuestos y caja de una clínica dental, en un solo sistema.", en: "Calendar, patients, quotes and cash register for a dental clinic, in one system." }],
+   ["P03", "yacontesto-web", "yacontesto.com", { es: "El sitio del producto: una historia animada que se dibuja mientras bajas la página.", en: "The product site: an animated story that draws itself as you scroll." }]],
+  [["P04", "laboratorio-de-mercados", { es: "Laboratorio de mercados", en: "Market lab" }, { es: "Puso a prueba 14,580 estrategias de trading con tres años de datos para separar la suerte de la ventaja real.", en: "Tested 14,580 trading strategies against three years of data to tell luck from a real edge." }],
+   ["P05", "minecraft-rcon-mcp", { es: "IA con permisos", en: "AI with permissions" }, { es: "Una IA opera un servidor, pero los comandos peligrosos los aprueba una persona. 1,092 pruebas automáticas.", en: "An AI operates a server, but a person approves the dangerous commands. 1,092 automated tests." }],
+   ["P06", "taller-claude", { es: "Taller de agentes", en: "Agent workshop" }, { es: "Un equipo de agentes de IA: uno planea y seis ejecutan, cada uno con el modelo que cuesta menos.", en: "A team of AI agents: one plans and six do the work, each on the model that costs the least." }]],
+  [["P07", "la-isla", { es: "La Isla", en: "La Isla" }, { es: "La barra y los paneles de mi escritorio de Linux, rápidos, ligeros y con identidad propia.", en: "The bar and panels of my Linux desktop: fast, light and with an identity of their own." }],
+   ["P10", "punto-de-venta", "Mr. Beelector", { es: "La caja de mi puesto de libros, reescrita en Rust para el iPad: abre al instante y su base de datos está blindada.", en: "The till for my book stall, rewritten in Rust for the iPad: it opens instantly and its database is locked down." }],
+   ["P08", "deck-del-ipad", { es: "Deck del iPad", en: "iPad deck" }, { es: "Mi iPad como panel de control para mis transmisiones, con un servidor en Rust que usa 2.8 MB de memoria.", en: "My iPad as the control panel for my live streams, with a Rust server that uses 2.8 MB of memory." }]],
+  [["P09", "tierra-de-viajes", "Tierra de Viajes", { es: "El sitio de una agencia de viajes y la página privada del itinerario de cada viajero.", en: "A travel agency’s site and the private itinerary page for each traveler." }],
+   ["P11", "https://github.com/SkyToti", { es: "Más en GitHub", en: "More on GitHub" }, { es: "El resto de mis proyectos y su código.", en: "The rest of my projects and their code." }],
+   ["P12", null, null, null]],
+];
+const NAT = { P01: [720, 484], P02: [720, 685], P03: [720, 698], P04: [680, 720], P05: [720, 641], P06: [720, 632], P07: [720, 481], P08: [720, 541], P09: [631, 720], P10: [704, 720], P11: [720, 652], P12: [644, 720] };
+const CORCHO = [780, 185, 450, 324], CAMA = [1440, 669, 330, 290], BUZON = [1665, 335, 211, 256];
+const TARJETAS = [   // fracciones del corcho (medidas en la foto) y lo que lleva escrito cada tarjeta
+  [0.468, 0.40, 0.158, 0.22, "centro", { es: "<b>Sobre mí</b>", en: "<b>About me</b>" }, -1],   // debajo del alfiler y del hilo
+  [0.225, 0.165, 0.17, 0.30, "", { es: "<b>1</b>Decido qué se construye", en: "<b>1</b>I decide what gets built" }, -9],
+  [0.735, 0.155, 0.17, 0.30, "", { es: "<b>2</b>Dirijo agentes de IA", en: "<b>2</b>I direct AI agents" }, -2.5],
+  [0.247, 0.528, 0.17, 0.30, "", { es: "<b>3</b>Exijo pruebas", en: "<b>3</b>I demand tests" }, -10],
+  [0.70, 0.565, 0.165, 0.26, "", { es: "<b>4</b>Reviso y despliego", en: "<b>4</b>I review and deploy" }, 9.5],
+];
+const esquina = $("esquina"), tela = $("lienzo"), cuarto = $("cuarto"), mundo = $("mundo"), fichaCuarto = $("fichaCuarto"), velo = $("velo");
+const pc = (v, t) => (v / t * 100).toFixed(4) + "%";
+function pieza(tag, [x, y, w, h], clase = "", html = "") {
+  const e = document.createElement(tag);
+  if (clase) e.className = clase;
+  Object.assign(e.style, { left: pc(x, CU_W), top: pc(y, CU_H), width: pc(w, CU_W), height: pc(h, CU_H) });
+  e.innerHTML = html;
+  tela.appendChild(e);
+  return e;
+}
+const imagen = (src) => `<img src="img/cuarto/${src}.webp" alt="" decoding="async" loading="lazy">`;
+// el muro: el tramo liso en espejo (su orilla derecha es la orilla izquierda de la foto con la puerta: no hay costura)
+pieza("div", [0, 0, 1110, 1000], "espejo", imagen("pared"));
+pieza("div", [1110, 0, 1790, 1000], "", imagen("puerta"));
+pieza("div", REPISA, "", imagen("repisa"));
+pieza("p", [REPISA[0] + REPISA[2] * 0.11, REPISA[1] + REPISA[3] * 0.02, REPISA[2] * 0.85, REPISA[3] * 0.13], "plancha maquina",
+  tr({ es: "<b>PROYECTOS</b><span>toca uno para entrar</span>", en: "<b>PROJECTS</b><span>tap one to step in</span>" }));
+const objetos3d = [];
+PROY.forEach((fila, i) => fila.forEach(([pz, slug, nombre], j) => {
+  const cw = REPISA[2] * (COL[1] - COL[0]) / 3, cx = REPISA[0] + REPISA[2] * COL[0] + cw * j;
+  const sup = REPISA[1] + REPISA[3] * FILAS[i], alto = REPISA[3] * 0.158;
+  const [nw, nh] = NAT[pz], f = Math.min(cw * 0.9 / nw, alto / nh), ow = nw * f, oh = nh * f;
+  const caja = [cx + (cw - ow) / 2, sup + REPISA[3] * 0.012 - oh, ow, oh];
+  const href = slug ? (slug.startsWith("http") ? slug : CASO(slug)) : null;
+  const e = pieza(href ? "a" : "button", caja, "obj toque", imagen(pz));
+  if (href) { e.href = href; e.setAttribute("aria-label", tr(nombre)); if (href.startsWith("http")) { e.target = "_blank"; e.rel = "noopener"; } }
+  else e.setAttribute("aria-label", tr({ es: "Una planta y el estambre de Haku", en: "A plant and Haku’s ball of yarn" }));
+  objetos3d.push(e);
+  if (nombre) pieza("span", [cx + cw * 0.02, sup + REPISA[3] * 0.008, cw * 0.96, REPISA[3] * 0.036], "rot", tr(nombre));
+}));
+pieza("div", CORCHO, "", imagen("corcho"));
+for (const [fx, fy, fw, fh, clase, html, giro] of TARJETAS) {
+  const t = pieza("p", [CORCHO[0] + CORCHO[2] * fx, CORCHO[1] + CORCHO[3] * fy, CORCHO[2] * fw, CORCHO[3] * fh], "tarjeta " + clase, tr(html));
+  t.style.rotate = giro + "deg";
+}
+pieza("div", CAMA, "", imagen("cama"));
+// Haku en su cama: los mismos cuadros de dormir que en el escritorio (llegan con las secuencias)
+const HK = 170 / 699;   // Haku sentado mide 170 unidades del cuarto (la repisa, 840: casi cinco gatos)
+const sombra2 = pieza("i", [0, 0, 130, 24], "sombra-cuarto"), haku2 = pieza("div", [0, 0, 10, 10], "haku-cama");
+const frente = pieza("div", CAMA, "cama-frente", imagen("cama"));
+// el borde de enfrente de la canasta (medido en la foto, con la entrada a la derecha) tapa la panza de Haku
+frente.style.clipPath = "polygon(0% 40%, 5% 45%, 10% 49%, 20% 55%, 25% 57%, 25.5% 70%, 30% 71.5%, 40% 73%, 50% 73.5%, 60% 73%, 68% 71%, 70% 56%, 80% 51%, 90% 45%, 95% 41%, 100% 38%, 100% 100%, 0% 100%)";
+const buzon = pieza("a", BUZON, "obj toque", imagen("buzon"));
+buzon.href = "mailto:skytotifama123@gmail.com"; buzon.setAttribute("aria-label", tr({ es: "Escríbeme un correo", en: "Send me an email" }));
+pieza("span", [BUZON[0] + BUZON[2] * 0.28, BUZON[1] + BUZON[3] * 0.66, BUZON[2] * 0.58, BUZON[3] * 0.12], "rot", tr({ es: "Escríbeme", en: "Write to me" }));
+
+// ── las paradas de la cámara: el rectángulo que debe verse (en celular vertical, uno más estrecho) y su ficha ──
+const fila = (i) => { const y = REPISA[1] + REPISA[3] * FILAS[i]; return [REPISA[0] + REPISA[2] * 0.1, y - REPISA[3] * 0.19, REPISA[0] + REPISA[2] * 0.97, y + REPISA[3] * 0.06]; };
+const lista = (i) => "<ul>" + PROY[i].filter(p => p[2]).map(p => `<li><b>${tr(p[2])}</b>${tr(p[3])}</li>`).join("") + "</ul>";
+const PARADAS = [
+  { r: [110, 40, 670, 950], f: tr({ es: `<span class="num">N.º 02 — la repisa</span><h2>Diez proyectos, cuatro tablas.</h2><p>Baja y te los enseño de tres en tres. Toca cualquiera para entrar a su caso.</p>`,
+    en: `<span class="num">No. 02 — the shelf</span><h2>Ten projects, four shelves.</h2><p>Scroll down and I’ll show them three at a time. Tap any of them to step into its case.</p>` }) },
+  ...[0, 1, 2, 3].map(i => ({ r: fila(i), f: `<span class="num">${tr({ es: "Tabla", en: "Shelf" })} ${i + 1} ${tr({ es: "de", en: "of" })} 4</span>${lista(i)}` })),
+  { r: [740, 130, 1270, 570], f: tr({ es: `<span class="num">N.º 03 — sobre mí</span><h2>Dirijo agentes de IA para construir software que funciona.</h2><p>Yo decido qué se hace y cómo se arma; la IA escribe el código y nada entra sin una prueba automática que lo demuestre. Antes de programar pasé unos 10 años en ventas y atención a clientes: sé escuchar lo que alguien necesita y explicarlo sin rodeos.</p>`,
+    en: `<span class="num">No. 03 — about me</span><h2>I direct AI agents to build software that works.</h2><p>I decide what gets built and how it fits together; the AI writes the code, and nothing goes in without an automated test that proves it. Before software I spent about 10 years in sales and customer service: I know how to listen to what someone needs and explain it plainly.</p>` }) },
+  { arriba: true, r: [1370, 290, 1970, 985], rm: [1437, 330, 1893, 975], f: tr({ es: `<span class="num">N.º 04 — contacto</span><h2>¿Hablamos?</h2><p>Escríbeme a <a href="mailto:skytotifama123@gmail.com">skytotifama123@gmail.com</a>.<br>Remoto, híbrido o presencial (Cuernavaca / CDMX).<br>Mi código está en <a href="https://github.com/SkyToti">GitHub</a>.</p>`,
+    en: `<span class="num">No. 04 — contact</span><h2>Shall we talk?</h2><p>Write to me at <a href="mailto:skytotifama123@gmail.com">skytotifama123@gmail.com</a>.<br>Remote, hybrid or on-site (Cuernavaca / Mexico City).<br>My code is on <a href="https://github.com/SkyToti">GitHub</a>.</p>` }) },
+];
+const DORMIR_EN = PARADAS.length - 1;
+let U = 1, zona = [0, 0, 1, 1], ultimaFicha = -1, enCuarto = 0, paradaQ = 0;
+function encuadre(r) {
+  const vw = innerWidth, vh = innerHeight;
+  const [zx, zy, zw, zh] = zona, rw = r[2] - r[0], rh = r[3] - r[1];
+  const sc = Math.max(Math.min(zw / rw, zh / rh), vh / CU_H, vw / CU_W);    // nunca deja ver fuera del cuarto
+  let tx = zx + zw / 2 - sc * (r[0] + rw / 2), ty = zy + zh / 2 - sc * (r[1] + rh / 2);
+  tx = Math.min(0, Math.max(vw - sc * CU_W, tx)); ty = Math.min(0, Math.max(vh - sc * CU_H, ty));
+  return [tx, ty, sc];
+}
+const rectDe = (p) => (vertical && p.rm) || p.r;
+function medirCuarto() {
+  const vw = innerWidth, vh = innerHeight;
+  zona = vertical ? [0, 0, vw, vh * 0.58] : [0, vh * 0.05, vw * 0.64, vh * 0.9];
+  // el tela se pinta al tamaño de la toma más cercana: la cámara solo lo reduce (nada se ve borroso)
+  U = Math.max(...PARADAS.map(p => encuadre(rectDe(p))[2]));
+  tela.style.width = CU_W * U + "px"; tela.style.height = CU_H * U + "px";
+  tela.style.setProperty("--u", U.toFixed(4));
+  document.querySelector(".recorrido").style.height = (PORTADA_VH + 1 + (PARADAS.length - 1) + 0.6 + 1) * 100 + "svh";
+}
+const suave = (k) => k * k * (3 - 2 * k), entre = (v) => Math.min(1, Math.max(0, v));
+function cuartoScroll() {
+  const vh = innerHeight, s = yS / vh;
+  const k = quieto ? (s > PORTADA_VH + 0.5 ? 1 : 0) : suave(entre(s - PORTADA_VH));
+  enCuarto = k;
+  mundo.style.transform = k ? `translate3d(${(-k * innerWidth).toFixed(1)}px, 0, 0)` : "";
+  cuarto.style.visibility = k > 0 ? "visible" : "hidden";
+  esquina.style.visibility = k > 0 && k < 1 ? "visible" : "hidden";
+  set.style.visibility = k < 1 ? "visible" : "hidden";
+  velo.style.opacity = (1 - k).toFixed(3);
+  paradaQ = Math.min(PARADAS.length - 1, Math.max(0, s - PORTADA_VH - 1));
+  const i = Math.min(PARADAS.length - 2, Math.floor(paradaQ)), u = paradaQ - i;
+  const viaje = quieto ? (u > 0.5 ? 1 : 0) : suave(entre((u - 0.4) / 0.6));
+  const a = encuadre(rectDe(PARADAS[i])), b = encuadre(rectDe(PARADAS[i + 1]));
+  const sc = Math.exp(Math.log(a[2]) + (Math.log(b[2]) - Math.log(a[2])) * viaje);
+  // el centro de la toma viaja en línea recta (en coordenadas del cuarto) mientras cambia el acercamiento
+  const vw = innerWidth;
+  const ca = [(vw / 2 - a[0]) / a[2], (vh / 2 - a[1]) / a[2]], cb = [(vw / 2 - b[0]) / b[2], (vh / 2 - b[1]) / b[2]];
+  const cx = ca[0] + (cb[0] - ca[0]) * viaje, cy = ca[1] + (cb[1] - ca[1]) * viaje;
+  let tx = vw / 2 - cx * sc, ty = vh / 2 - cy * sc;
+  tx = Math.min(0, Math.max(vw - sc * CU_W, tx)); ty = Math.min(0, Math.max(vh - sc * CU_H, ty));
+  tela.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${(sc / U).toFixed(5)})`;
+  // la ficha de la parada: se despega a media vuelta y se clava la siguiente
+  const cual = viaje < 0.5 ? i : i + 1;
+  if (cual !== ultimaFicha) { fichaCuarto.innerHTML = PARADAS[cual].f; fichaCuarto.classList.toggle("arriba", !!PARADAS[cual].arriba); ultimaFicha = cual; }
+  const vis = entre((k - 0.6) / 0.4) * (viaje < 0.5 ? 1 - viaje * 2 : viaje * 2 - 1);
+  fichaCuarto.style.opacity = vis.toFixed(3);
+  fichaCuarto.style.transform = `translate3d(0, ${((1 - vis) * 18).toFixed(1)}px, 0) rotate(${cual % 2 ? 0.8 : -0.6}deg)`;
+  fichaCuarto.style.pointerEvents = vis > 0.6 ? "auto" : "none";
+}
+
+
+// ══ el caso (fase 4): tocas el objeto de la repisa, se tambalea y cae dentro del mundo de su proyecto; ahí la cámara
+// entra (cuadro B). MOLDE: cada proyecto es un mundo + una tabla de datos en casos/<slug>.js (ver ../MOLDE-CASO.md);
+// el motor de abajo no sabe nada de libros ni de abejas. Dos relojes: la cámara sigue al scroll con inercia, a los
+// cuadros de la pantalla; personajes y objetos (gato, aleteo, viajes, golpes, cortina) van en stop-motion a 12 cuadros
+// por segundo ══
+const caso = $("caso"), casoScroll = $("casoScroll");
+const CASOS = window.CASOS || {};
+// los textos de una tabla son «texto» o { es, en }: sale el del idioma de la página
+const ROTULO = { repisa: { es: "← Repisa", en: "← Shelf" }, volver: { es: "Volver a la repisa", en: "Back to the shelf" } };
+
+// ─────────────────────────── el motor (común a todos los casos) ───────────────────────────
+let casoAbierto = null, caida = null;
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const entreP = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+const pasos = (u, n) => Math.floor(u * n) / n;              // stop-motion: el avance en saltos
+const enRangos = (p, r) => !r || r.some(([a, b]) => p >= a && (p < b || b >= 1));   // un rango que llega a 1 incluye el final
+const GATO_RESPIRA = [30, 31, 32, 33, 34, 35, 34, 33, 32, 31];
+let pv = null;                                              // estado del caso abierto
+
+function armarCaso(slug) {
+  const c = CASOS[slug], M = c.mundo;
+  const PS = c.pantallas || (c.pantalla ? [c.pantalla] : []), VS = c.voladores || (c.volador ? [c.volador] : []);
+  const medio = (P, k) => ([, , s, alt], i) => {
+    const v = s === "video" ? P.video : /\.mp4$/.test(s) ? { src: s, poster: s.replace(/\.mp4$/, ".jpg"), aria: alt } : null;
+    return v
+      ? `<video class="cap" data-pantalla="${k}" data-estado="${i}" muted loop playsinline preload="none" poster="${v.poster}" aria-label="${esc(tr(v.aria))}"><source src="${v.src}" type="video/mp4"></video>`
+      : `<img class="cap" data-pantalla="${k}" data-estado="${i}" src="${s}" alt="${esc(tr(alt))}" loading="lazy">`;
+  };
+  const pieza = (z) => {
+    const id = z.id === c.objeto ? "casoObjeto" : "pz-" + z.id, k = PS.findIndex((P) => P.pieza === z.id);
+    if (z.gato) return `<div class="pz pv-haku" id="${id}" data-haku${z.gato.filtro ? ` style="filter:${z.gato.filtro}"` : ""}></div>`;
+    if (k >= 0) { const P = PS[k], [tw, th] = P.tam || [1320, 1000];
+      return `<div class="pz" id="${id}" data-prueba${th > tw ? " data-prueba-alta" : ""}><div class="pv-pantalla" id="pvPantalla${k}" style="width:${tw}px;height:${th}px">${P.estados.map(medio(P, k)).join("")}${P.marca ? `<img class="marca" id="pvMarca" src="${P.marca.src}" alt="">` : ""}</div><img class="pv-marco" src="${z.src}" alt=""></div>${z.destellos ? `<div class="pv-flash" id="flash-${z.id}"></div>` : ""}`; }
+    const previa = z.id === c.objeto ? `<div class="pv-sombra" id="pvSombra"></div>` : "";
+    const flash = z.destellos ? `<div class="pv-flash" id="flash-${z.id}"></div>` : "";
+    return `${previa}<div class="pz${(z.ve && z.id !== c.objeto) || z.oculta || z.brota ? " oculto" : ""}" id="${id}"><img src="${z.src}" alt=""${z.tarde ? ' loading="lazy"' : ""}></div>${flash}`;
+  };
+  const fondoNotas = (c.noche && c.noche.fondo) || M.borroso;
+  casoScroll.innerHTML = `
+  <section class="pv" id="pv" style="height:${c.alto}svh">
+    <div class="pv-ventana" id="pvVentana">
+      <div class="pv-set" id="pvSet">
+        <img class="pv-foto" src="${M.foto}" alt="" decoding="async">
+        <img class="pv-foto pv-borroso" id="pvBorroso" src="${M.borroso}" alt="">
+        ${c.noche ? `<img class="pv-foto pv-noche" id="pvNoche" src="${c.noche.foto}" alt="" loading="lazy">` : ""}
+        ${c.piezas.map(pieza).join("\n")}
+        ${VS.map((V, i) => `<div class="pz" id="pvVolador${i}"><img src="${V.src}" alt=""></div>`).join("")}
+      </div>
+      <div class="papel pv-letrero" id="casoTitulo" data-papel data-rol="titulo"><h1>${esc(tr(c.titulo))}</h1><p data-rol="cuerpo">${esc(tr(c.sub))}</p></div>
+      <div class="papel pv-ticket" id="pvTicket" data-papel></div>
+      <a class="pv-volver" href="#" id="casoVolver" data-papel><span>${tr(ROTULO.repisa)}</span></a>
+    </div>
+  </section>
+  <section class="pv-notas" style="background-image:linear-gradient(rgba(11,18,32,.55),rgba(11,18,32,.75)),url(${fondoNotas})">${c.notas.map(([t, x]) => `<article class="papel" data-papel><h2>${tr(t)}</h2><p>${tr(x)}</p></article>`).join("")}${
+    c.enlaces ? `<nav class="papel pv-enlaces" data-papel aria-label="${IDIOMA === "en" ? "Links" : "Enlaces"}">${c.enlaces.map(([t, u]) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${esc(tr(t))} <span aria-hidden="true">→</span></a>`).join("")}</nav>` : ""}</section>
+  <footer class="pv-fin"><a class="pv-volver" href="#" id="casoVolver2" data-papel><span>${tr(ROTULO.volver)}</span></a></footer>`;
+  casoScroll.querySelector("#casoVolver").addEventListener("click", (e) => { e.preventDefault(); pedirCerrar(); });
+  casoScroll.querySelector("#casoVolver2").addEventListener("click", (e) => { e.preventDefault(); pedirCerrar(); });
+  const q = (sel) => casoScroll.querySelector(sel), el = (z) => q("#" + (z.id === c.objeto ? "casoObjeto" : "pz-" + z.id));
+  const gatoZ = c.piezas.find((z) => z.gato), gatoImgs = {};
+  if (gatoZ) { const g = el(gatoZ); for (let n = 0; n <= 82; n++) { const im = new Image(); im.decoding = "sync"; im.src = gatoZ.gato.cuadros.replace("{n}", n); im.alt = ""; g.appendChild(im); gatoImgs[n] = im; } }
+  pv = { c, q, el, PS, VS, set: q("#pvSet"), gatoZ, gatoImgs, gatoN: 30, gatoEstado: "duerme", pSuave: 0, tick: 0, ultTick: 0, ultT: 0, ticket: -1,
+    W: 0, H: 0, SW: 0, SH: 0, vertical: false, cam: c.camara.H, zI: [], medios: [...casoScroll.querySelectorAll(".pv-pantalla .cap")] };
+  colocarCaso(); pvCuadro(performance.now(), true);
+  requestAnimationFrame(pvBucle);
+}
+
+// el cristal casi nunca tiene perspectiva fuerte: una matriz plana por mínimos cuadrados cuesta mucho menos que matrix3d
+function pvAfin(w, h, q) {
+  const src = [[0, 0], [w, 0], [w, h], [0, h]], N = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], U = [0, 0, 0], V = [0, 0, 0];
+  src.forEach(([x, y], i) => { const r = [x, y, 1]; for (let j = 0; j < 3; j++) { for (let k = 0; k < 3; k++) N[j][k] += r[j] * r[k]; U[j] += r[j] * q[i][0]; V[j] += r[j] * q[i][1]; } });
+  const resuelve = (B) => { const A = N.map((f, i) => [...f, B[i]]);
+    for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k < 4; k++) A[r][k] -= f * A[c][k]; }
+    return A.map((f, i) => f[3] / f[i]); };
+  const [a, c, e] = resuelve(U), [b, d, f] = resuelve(V);
+  return `matrix(${[a, b, c, d, e, f].map((n) => +n.toFixed(6)).join(",")})`;
+}
+
+function colocarCaso() {
+  if (!casoAbierto || !pv) return;
+  const c = pv.c, AR = c.mundo.ar, W = innerWidth, H = innerHeight, vertical = W / H < 1, SW = Math.max(W, H / AR), SH = SW * AR;
+  Object.assign(pv, { W, H, vertical, SW, SH });
+  // «I» (o «I1», «I2»…) en la cámara = acercarse a esa pantalla hasta llenarla: en vertical casi todo el ancho; una
+  // pantalla alta (teléfono) se mide por el alto en los dos sentidos
+  pv.zI = pv.PS.map((P) => { const z = c.piezas.find((x) => x.id === P.pieza), w = z.pz[2] * SW, h = w * z.pz[3], [tw, th] = P.tam || [1320, 1000];
+    if (th > tw) { const K = P.cristal, gw = (K[1][0] - K[0][0]) * w, gh = (K[3][1] - K[0][1]) * h;      // alta: su cristal al 66 % (vertical, deja sitio al papel) u 84 % del alto
+      return Math.max(1.02, Math.min(0.92 * W / gw, (vertical ? 0.66 : 0.84) * H / gh)); }
+    return vertical ? Math.max(1.05, 0.97 * W / w) : c.camara.cerca; });
+  const zDe = (v) => (typeof v === "string" ? pv.zI[+v.slice(1) || 0] ?? c.camara.cerca : v);
+  pv.cam = (vertical ? c.camara.V : c.camara.H).map((k) => k.map(zDe));
+  Object.assign(pv.set.style, { width: SW + "px", height: SH + "px" });
+  const caja = (e, [x, y, w, ar]) => Object.assign(e.style, { left: (x - w / 2) * 100 + "%", top: (y - w * ar / AR) * 100 + "%", width: w * 100 + "%", height: (w * ar / AR) * 100 + "%" });
+  for (const z of c.piezas) {
+    const e = pv.el(z); caja(e, z.pz);
+    if (z.origen || z.brota) e.style.transformOrigin = z.origen || "50% 100%";
+    if (z.destellos) { const d = z.destellos, f = pv.q("#flash-" + z.id);
+      Object.assign(f.style, { left: (d.centro[0] - d.ancho / 2) * 100 + "%", top: (d.centro[1] - d.ancho / 2 / AR) * 100 + "%", width: d.ancho * 100 + "%", height: d.ancho / AR * 100 + "%" }); }
+  }
+  pv.VS.forEach((V, i) => { const v = pv.q("#pvVolador" + i); v.style.width = V.ancho * 100 + "%"; v.style.height = V.ancho * (V.ar || 1) / AR * 100 + "%"; });
+  const so = pv.q("#pvSombra"), oz = c.piezas.find((z) => z.id === c.objeto);
+  if (so && oz) { const [x, y, w] = oz.pz; Object.assign(so.style, { left: (x - w * 0.62) * 100 + "%", top: (y - 0.018) * 100 + "%", width: w * 1.24 * 100 + "%", height: "3.4%" }); }
+  pv.PS.forEach((P, k) => {                                 // cada pantalla, llevada a las esquinas de su cristal (2 % de holgura bajo el bisel)
+    const z = c.piezas.find((x) => x.id === P.pieza), iw = z.pz[2] * SW, ih = iw * z.pz[3], K = P.cristal, [tw, th] = P.tam || [1320, 1000];
+    const mx = K.reduce((s, k2) => s + k2[0], 0) / 4, my = K.reduce((s, k2) => s + k2[1], 0) / 4;
+    pv.q("#pvPantalla" + k).style.transform = pvAfin(tw, th, K.map(([x, y]) => [(mx + (x - mx) * 1.02) * iw, (my + (y - my) * 1.02) * ih]));
+  });
+}
+
+function pvInterpola(k, p, alisar) {
+  let i = 0; while (i + 1 < k.length && p >= k[i + 1][0]) i++;
+  const a = k[i], b = k[Math.min(i + 1, k.length - 1)];
+  let u = b[0] > a[0] ? (p - a[0]) / (b[0] - a[0]) : 0; if (alisar) u = suave(u);
+  return a.slice(1).map((v, j) => v + (b[j + 1] - v) * u).concat(Math.sign(b[1] - a[1]));
+}
+function pvBucle(t) {
+  if (!casoAbierto || !pv) return;
+  pvCuadro(t, false);
+  requestAnimationFrame(pvBucle);
+}
+// un viaje de pieza (stop-motion): de «de» a «a» en N saltos, con arco, vuelta o balanceo, y escala que se queda
+function pvViaje(z, p) {
+  let escala = 1, pos = [z.pz[0], z.pz[1]], rot = 0;
+  for (let i = 0; i < z.viajes.length; i++) {
+    const v = z.viajes[i], de = v.de || pos, a = v.a || [z.pz[0], z.pz[1]];
+    if (p < v.desde) { if (i === 0) pos = de; break; }
+    const u = pasos(entreP(p, v.desde, v.hasta), v.cuadros);
+    pos = [de[0] + (a[0] - de[0]) * u, de[1] + (a[1] - de[1]) * u - Math.sin(u * Math.PI) * (v.arco || 0)];
+    rot = u < 1 ? (v.giro ? u * v.giro : v.balanceo ? Math.sin(u * Math.PI) * v.balanceo : 0) : 0;
+    escala = escala + ((v.escala ?? escala) - escala) * u;
+    if (u < 1) break;
+  }
+  return { pos, rot, escala };
+}
+function pvCuadro(t, primero) {
+  const { c, q, W, H, SW, SH, vertical } = pv, AR = c.mundo.ar;
+  const sec = q("#pv"), total = Math.max(1, sec.offsetHeight - casoScroll.clientHeight);
+  const meta = Math.min(1, Math.max(0, casoScroll.scrollTop / total));
+  const dt = Math.min(64, t - (pv.ultT || t)); pv.ultT = t;
+  pv.pSuave = primero || quieto ? meta : pv.pSuave + (meta - pv.pSuave) * (1 - Math.exp(-dt / 110));   // inercia ~0.1 s
+  if (Math.abs(meta - pv.pSuave) < 1e-5) pv.pSuave = meta;
+  const p = pv.pSuave, paso = t - pv.ultTick >= 1000 / 12;
+  if (paso) { pv.ultTick = t; pv.tick++; }
+  const tick = pv.tick;
+  // ── cámara
+  let [cx, cy, z] = pvInterpola(pv.cam, p, true);
+  const vw = W / (SW * z), vh = H / (SH * z);
+  cx = Math.min(1 - vw / 2, Math.max(vw / 2, cx)); cy = Math.min(1 - vh / 2, Math.max(vh / 2, cy));
+  pv.set.style.transform = `translate3d(${(W / 2 - cx * SW * z).toFixed(2)}px, ${(H / 2 - cy * SH * z).toFixed(2)}px, 0) scale(${z.toFixed(5)})`;
+  const zCerca = Math.max(1.4, vertical ? pv.zI[0] ?? c.camara.cerca : c.camara.cerca);
+  // el fondo se desenfoca al acercarse: de 1.1 a «cerca»; un caso puede fijar su propio tramo con camara.borrosoH / borrosoV: [desde, hasta]
+  // (en PC el set se traza nítido a cualquier escala, así que el desenfoque empieza más tarde y queda como profundidad de campo;
+  // en vertical empieza en 1.3 para que los planos medios no salgan velados)
+  const bb = (vertical ? c.camara.borrosoV : c.camara.borrosoH) || [], b0 = bb[0] ?? (vertical ? 1.3 : FINO ? 1.6 : 1.1), b1 = bb[1] ?? Math.max(zCerca, b0 + 0.3);
+  q("#pvBorroso").style.opacity = Math.min(1, Math.max(0, (z - b0) / (b1 - b0))).toFixed(3);
+  const aPantalla = (fx, fy) => [W / 2 + (fx - cx) * SW * z, H / 2 + (fy - cy) * SH * z];
+  // ── piezas: visibilidad, viajes, giros, brotes, vaivén, golpes y destellos
+  for (const zp of c.piezas) {
+    const e = pv.el(zp), visible = enRangos(p, zp.ve) && !(zp.golpe);
+    if (zp.ve && zp.id !== c.objeto && !zp.brota) e.classList.toggle("oculto", !visible);
+    if (zp.viajes) {
+      const { pos, rot, escala } = pvViaje(zp, p), [x0, y0, w, ar] = zp.pz;
+      e.style.translate = `${((pos[0] - x0) / w * 100).toFixed(1)}% ${((pos[1] - y0) / (w * ar / AR) * 100).toFixed(1)}%`;
+      e.style.rotate = `${rot.toFixed(0)}deg`; e.style.scale = escala.toFixed(3);
+    }
+    if (zp.giros) {                                         // gira sobre su «origen» a saltos y se queda (una pluma, una aguja, una palanca)
+      let g = zp.giros[0].de ?? 0;
+      for (const v of zp.giros) { if (p < v.desde) break; const de = v.de ?? g; g = de + (v.a - de) * pasos(entreP(p, v.desde, v.hasta), v.cuadros); }
+      e.style.rotate = `${g.toFixed(1)}deg`;
+    }
+    if (zp.brota) {                                         // se levanta desde su base a saltos, con un rebote (un pop-up, una bandera)
+      const b = zp.brota, u = pasos(entreP(p, b.desde, b.hasta), b.cuadros), s = u >= 1 ? 1 : u * (1 + 0.4 * Math.sin(u * Math.PI));
+      e.classList.toggle("oculto", u <= 0 || !visible); e.style.scale = `1 ${s.toFixed(3)}`;
+    }
+    if (zp.vaiven && (paso || primero)) {                   // se mece solo, a 12 cuadros (un barco, una lámpara, una hoja)
+      const v = zp.vaiven, a = tick * (v.vel || 0.5) + (v.fase || 0);
+      e.style.transform = quieto ? "" : `translate(${((v.dx || 0) * Math.sin(a)).toFixed(2)}%, ${((v.dy || 0) * Math.cos(a * 1.3)).toFixed(2)}%) rotate(${((v.rot || 0) * Math.sin(a)).toFixed(2)}deg)`;
+    }
+    if (zp.golpe) {
+      const g = zp.golpe, n = g.cuadros.length, u = pasos(entreP(p, g.desde, g.hasta), n), f = g.cuadros[Math.min(n - 1, Math.floor(u * n))];
+      e.classList.toggle("oculto", !(u > 0 && u < 1));
+      e.style.translate = `0 ${f[0]}%`; e.style.scale = f[1] === 1 ? "1" : `1 ${f[1]}`;
+    }
+    if (zp.destellos) { const d = zp.destellos;             // «en»: un flash breve en cada p; «durante»: luz encendida que titila a 12 cuadros
+      const flash = visible && d.en && d.en.some((x) => Math.abs(p - x) < 0.004), luz = d.durante && enRangos(p, d.durante);
+      q("#flash-" + zp.id).style.opacity = flash ? 1 : luz ? (quieto ? 0.75 : tick % 3 ? 0.8 : 0.62) : 0; }
+  }
+  // ── el objeto que cayó: se guarda cuando su «ve» lo dice; su sombra va con él
+  const oz = c.piezas.find((zp) => zp.id === c.objeto), guardado = !enRangos(p, oz.ve) && !caida;
+  q("#casoObjeto").classList.toggle("oculto", guardado);
+  if (!caida && q("#pvSombra")) q("#pvSombra").style.opacity = guardado ? 0 : 0.9;
+  // ── las pantallas: su contenido depende de p, y solo se ve si su pieza se ve; un video corre mientras es su turno
+  pv.PS.forEach((P, k) => {
+    const pz = c.piezas.find((zp) => zp.id === P.pieza), pVe = enRangos(p, pz.ve), est = P.estados.findIndex(([a, b]) => p >= a && (p < b || b >= 1));   // un estado que llega a 1 incluye el final
+    for (const m of pv.medios) { if (+m.dataset.pantalla !== k) continue;
+      const toca = pVe && +m.dataset.estado === est;
+      m.style.visibility = toca ? "visible" : "hidden";
+      if (m.tagName === "VIDEO") { const corre = toca && !quieto && z > Math.min(1.25, zCerca * 0.8);
+        if (corre && m.paused) { m.preload = "auto"; m.play().catch(() => {}); } else if (!corre && !m.paused) m.pause(); } }
+    if (P.marca) q("#pvMarca").style.visibility = pVe && enRangos(p, [P.marca.ve]) ? "visible" : "hidden";
+  });
+  // ── los que vuelan: el camino va con el scroll (fluido); el aleteo y el bamboleo a 12 cuadros
+  pv.VS.forEach((V, i) => {
+    const [bx, by, , dir] = pvInterpola(V.ruta, p, false), bam = Math.sin(tick * 1.7 + i) * (V.bamboleo ?? 0.006), ab = q("#pvVolador" + i), alto = V.ancho * (V.ar || 1) / AR;
+    ab.style.left = ((bx - V.ancho / 2) * 100) + "%"; ab.style.top = ((by + bam - alto / 2) * 100) + "%";
+    const voltea = V.fijo ? 1 : dir > 0 ? -1 : 1, aleteo = quieto || V.aleteo === 0 ? 0 : (tick % 2 ? -1 : 0.66) * (V.aleteo ?? 6);
+    ab.style.transform = `scaleX(${V.miraDerecha ? -voltea : voltea}) rotate(${aleteo}deg)`;
+    ab.style.visibility = enRangos(p, V.oculto || []) ? "hidden" : "visible";
+  });
+  // ── la noche: baja la cortina en N saltos sobre su hueco; luego el resto del mundo toma la luz de la noche
+  if (c.noche) {
+    const N = c.noche, k = N.cortina, u = pasos(entreP(p, k.desde, k.hasta), k.cuadros), noche = q("#pvNoche"), [x0, y0, x1, y1] = k.rect.map((v) => v * 100);
+    noche.style.opacity = u > 0 ? 1 : 0;
+    noche.style.clipPath = entreP(p, N.resto[0], N.resto[1]) > 0 ? "inset(0 0 0 0)" : `polygon(${x0}% ${y0}%, ${x1}% ${y0}%, ${x1}% ${y0 + u * (y1 - y0)}%, ${x0}% ${y0 + u * (y1 - y0)}%)`;
+  }
+  // ── el gato: duerme, lo despierta el que vuela, se queda sentado; de noche se vuelve a dormir
+  if (pv.gatoZ && (paso || primero)) {
+    const G = pv.gatoZ.gato, despierta = vertical ? G.despiertaV ?? G.despierta : G.despierta, aDormir = p > G.duerme;
+    if (aDormir) { if (pv.gatoEstado !== "noche") { pv.gatoEstado = "noche"; pv.gatoN = 0; } pv.gatoN = pv.gatoN < 30 ? pv.gatoN + 1 : GATO_RESPIRA[Math.floor(tick / 3) % GATO_RESPIRA.length]; }
+    else if (pv.gatoEstado === "noche") { pv.gatoEstado = "sentado"; pv.gatoN = 82; }
+    else if (pv.gatoEstado === "duerme") { pv.gatoN = GATO_RESPIRA[Math.floor(tick / 3) % GATO_RESPIRA.length]; if (p > despierta) { pv.gatoEstado = "despierta"; pv.gatoN = 50; } }
+    else if (pv.gatoEstado === "despierta") { pv.gatoN = Math.min(82, pv.gatoN + 1); if (pv.gatoN === 82) pv.gatoEstado = "sentado"; }
+    else if (p < despierta * 0.5) pv.gatoEstado = "duerme";
+    if (quieto) pv.gatoN = p > G.duerme || p <= despierta ? 30 : 82;          // sin movimiento: dormido o sentado, sin transición
+    for (const k in pv.gatoImgs) pv.gatoImgs[k].classList.toggle("ve", +k === pv.gatoN);
+  }
+  // ── el letrero: clavado en su lugar del mundo, nunca fuera de la ventana; se quita en cuanto la cámara arranca
+  const le = q("#casoTitulo"), [lx2, ly2] = aPantalla(c.letrero[0], c.letrero[1]);
+  const lw = vertical ? W * 0.92 : Math.min(W * 0.92, 0.48 * SW * z, 780);
+  const lh = le.offsetHeight || 160, ltop = Math.min(Math.max(ly2, 12), H - lh - 16);
+  Object.assign(le.style, { width: lw + "px", left: Math.max(W * 0.04, Math.min(W * 0.96 - lw, vertical ? W * 0.04 : lx2 - lw / 2)) + "px", top: ltop + "px", opacity: p < 0.02 ? 1 : 0, visibility: p < 0.02 ? "visible" : "hidden" });
+  // ── el papel de cada momento: horizontal a la derecha (o a la izquierda si el momento lo pide), vertical arriba junto
+  // a la etiqueta; se desenrolla a saltos
+  const ti = q("#pvTicket"), i = c.tickets.findIndex(([a, b]) => p >= a && p < b);
+  if (i !== pv.ticket) {
+    pv.ticket = i;
+    if (i >= 0) { const [, , t2, x, cif] = c.tickets[i];
+      ti.innerHTML = `<h2>${tr(t2)}</h2><p>${tr(x)}</p>${cif ? `<div class="linea"></div>${cif.map(([a, b]) => `<div class="cifra"><span>${tr(a)}</span><span>${tr(b)}</span></div>`).join("")}` : ""}`; }
+  }
+  if (i >= 0) {
+    const tag = q("#casoVolver").getBoundingClientRect();
+    // 6.º elemento del momento: "izq" (horizontal: a la izquierda) y/o "abajo" (vertical: el papel va al pie de la ventana,
+    // a todo lo ancho, cuando la acción pasa arriba y el papel la taparía)
+    const donde = c.tickets[i][5] || "";
+    if (vertical && /abajo/.test(donde)) Object.assign(ti.style, { left: "12px", width: (W - 24) + "px", top: "auto", bottom: "14px", right: "" });
+    else if (vertical) { const l = tag.right + 12; Object.assign(ti.style, { left: l + "px", width: (W - l - 12) + "px", top: "14px", bottom: "auto", right: "" }); }
+    else { const tw = Math.min(340, W * 0.25), izq = /izq/.test(donde);
+      Object.assign(ti.style, { left: (izq ? tag.right + W * 0.02 : W - tw - W * 0.03) + "px", width: tw + "px", top: Math.max(H * 0.12, 70) + "px", bottom: "auto" }); }
+    const desde = c.tickets[i][0], u = pasos(entreP(p, desde, desde + 0.02), 6);
+    ti.style.clipPath = `inset(0 0 ${(100 - u * 100).toFixed(1)}% 0)`; ti.style.visibility = u > 0 ? "visible" : "hidden";
+  } else ti.style.visibility = "hidden";
+}
+
+// ── la caída: 3 fotos de tambaleo, 9 de caída (la cámara baja con ella) y el golpe sobre el mostrador, con su sombra ──
+const TAMBALEO = [-3, 4, -6];
+let cerrarAlAterrizar = false;
+function abrirCaso(slug, el, directo) {
+  if (casoAbierto || caida || !CASOS[slug]) return;
+  casoAbierto = slug; cerrarAlAterrizar = false;
+  caso.classList.add("abierto"); caso.setAttribute("aria-hidden", "false");
+  caso.style.transform = "translate3d(0, 100%, 0)";
+  armarCaso(slug); casoScroll.scrollTop = 0; pvCuadro(performance.now(), true);
+  if (directo) history.replaceState({ caso: slug, directo: true }, "", "#" + slug); else history.pushState({ caso: slug }, "", "#" + slug);
+  if (quieto || directo || !el) { caso.style.transform = ""; document.body.classList.add("caso-tapa"); return; }   // sin movimiento: el caso aparece, sin caída
+  const r = el.getBoundingClientRect();
+  const img = document.createElement("img");
+  img.className = "caido"; img.src = el.querySelector("img").src; img.alt = "";
+  Object.assign(img.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+  document.body.appendChild(img);
+  el.style.visibility = "hidden";
+  const obj = casoScroll.querySelector("#casoObjeto"); obj.style.visibility = "hidden";
+  // a dónde cae: al lugar de la colmena en el mostrador (medido sin el desplazamiento de la escena)
+  const t = obj.getBoundingClientRect(), dy = innerHeight;
+  caida = { img, el, n: 0, r, t: { left: t.left, top: t.top - dy, width: t.width, height: t.height }, ida: true };
+}
+// la etiqueta «← Repisa» regresa en el historial (así «atrás» nunca queda muerto); el cierre lo hace popstate
+function pedirCerrar() { if (history.state && history.state.caso && !history.state.directo) history.back(); else { history.replaceState(null, "", location.pathname + location.search); cerrarCaso(); } }
+function cerrarCaso() {
+  if (!casoAbierto) return;
+  if (caida) { cerrarAlAterrizar = true; return; }          // «atrás» a media caída: se cumple al aterrizar
+  document.body.classList.remove("caso-tapa");
+  const el = objetos3d.find(e => e.hash === "#" + casoAbierto);
+  if (quieto) { caso.classList.remove("abierto"); caso.setAttribute("aria-hidden", "true"); for (const m of (pv ? pv.medios : [])) if (m.pause) m.pause();
+    el.style.visibility = ""; casoAbierto = null; pv = null; casoScroll.innerHTML = ""; return; }
+  casoScroll.scrollTop = 0; pvCuadro(performance.now(), true);
+  const obj = casoScroll.querySelector("#casoObjeto"), t = obj.getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  const img = document.createElement("img");
+  img.className = "caido"; img.src = el.querySelector("img").src; img.alt = "";
+  document.body.appendChild(img);
+  obj.style.visibility = "hidden";
+  caida = { img, el, n: 0, r, t: { left: t.left, top: t.top, width: t.width, height: t.height }, ida: false };
+}
+addEventListener("popstate", () => { if (casoAbierto) cerrarCaso(); });
+addEventListener("resize", colocarCaso);
+const CAE_N = 9;
+function caidaCuadro() {
+  if (!caida) return;
+  const c = caida, n = c.n++, sombra = casoScroll.querySelector("#pvSombra");
+  const lerp = (a, b, u) => a + (b - a) * u;
+  if (c.ida) {
+    if (n < TAMBALEO.length) {                                   // se tambalea en la orilla de la tabla
+      Object.assign(c.img.style, { left: c.r.left + "px", top: c.r.top + "px", width: c.r.width + "px", height: c.r.height + "px" });
+      c.img.style.transform = `rotate(${TAMBALEO[n]}deg)`;
+      return;
+    }
+    const i = n - TAMBALEO.length;
+    if (i <= CAE_N) {
+      const u = i / CAE_N, cae = u * u, k = Math.min(1, u * 1.15);   // cae acelerando; la cámara la sigue hacia abajo
+      caso.style.transform = `translate3d(0, ${((1 - suave(k)) * 100).toFixed(2)}%, 0)`;
+      const top = lerp(c.r.top, c.t.top + innerHeight * (1 - suave(k)), cae);
+      Object.assign(c.img.style, { left: lerp(c.r.left, c.t.left, u) + "px", top: top + "px",
+        width: lerp(c.r.width, c.t.width, u) + "px", height: lerp(c.r.height, c.t.height, u) + "px" });
+      c.img.style.transform = `rotate(${(Math.sin(u * Math.PI) * 18 - 6 * (1 - u)).toFixed(1)}deg)`;
+      sombra.style.opacity = (cae * 0.9).toFixed(2); sombra.style.scale = (0.5 + cae * 0.5).toFixed(2);
+      return;
+    }
+    const j = i - CAE_N;                                        // el golpe: aplasta, rebota y la cámara tiembla apenas
+    const rebote = [-0.06, 0.02, 0][j] ?? 0, sacude = [5, -3, 1, 0][j] ?? 0;
+    caso.style.transform = `translate3d(${sacude}px, ${-sacude * 0.5}px, 0)`;
+    c.img.style.transform = `translate3d(0, ${(rebote * c.t.height).toFixed(1)}px, 0) scale(${1 + Math.abs(rebote)}, ${1 - Math.abs(rebote) * 0.6})`;
+    sombra.style.opacity = j === 0 ? 1 : 0.9; sombra.style.scale = j === 0 ? "1.12" : "1";
+    if (j >= 3) {                                               // ya está en su lugar: la colmena del puesto la reemplaza
+      caso.style.transform = ""; document.body.classList.add("caso-tapa");
+      c.img.remove(); casoScroll.querySelector("#casoObjeto").style.visibility = "";
+      caida = null;
+      if (cerrarAlAterrizar) { cerrarAlAterrizar = false; cerrarCaso(); }
+    }
+  } else {
+    // de regreso: la escena baja y la colmena vuelve volando a su tabla
+    const u = Math.min(1, n / 8), k = suave(u);
+    caso.style.transform = `translate3d(0, ${(k * 100).toFixed(2)}%, 0)`;
+    sombra.style.opacity = (0.9 * (1 - k)).toFixed(2);
+    const r = c.el.getBoundingClientRect();
+    Object.assign(c.img.style, { left: lerp(c.t.left, r.left, k) + "px", top: lerp(c.t.top + innerHeight * k, r.top, k) + "px",
+      width: lerp(c.t.width, r.width, k) + "px", height: lerp(c.t.height, r.height, k) + "px" });
+    c.img.style.transform = `rotate(${(Math.sin(k * Math.PI) * -14).toFixed(1)}deg)`;
+    if (u >= 1) {
+      c.img.remove(); c.el.style.visibility = ""; saltos.set(c.el, 0);
+      caso.classList.remove("abierto"); caso.setAttribute("aria-hidden", "true"); caso.style.transform = "";
+      for (const m of (pv ? pv.medios : [])) if (m.pause) m.pause();
+      casoAbierto = null; caida = null; pv = null; casoScroll.innerHTML = "";
+    }
+  }
+}
+// ── a 12 cuadros por segundo: los objetos brincan al tocarlos y Haku se acuesta en su cama ──
+const saltos = new Map(), SALTO = [-5, -11, -13, -9, -3, 0];
+for (const e of objetos3d.concat(buzon)) {
+  e.addEventListener("click", (ev) => {
+    if (saltos.has(e)) { ev.preventDefault(); return; }
+    saltos.set(e, 0);
+    const slug = e.hash && CASOS[e.hash.slice(1)] ? e.hash.slice(1) : null;
+    if (slug) { ev.preventDefault(); saltos.delete(e); abrirCaso(slug, e); return; }
+    if (e.href && !e.href.startsWith("mailto")) { ev.preventDefault(); setTimeout(() => { location.href = e.href; }, 520); }
+  });
+}
+// ── Haku en el cuarto: entra caminando desde el escritorio (por la izquierda), se sienta junto a la repisa,
+// sigue a la cámara por el piso y al final brinca a su cama y se duerme. Las mismas poses que en el escritorio ──
+const PISO_C = 955, ORILLA = 1330, CAMA_PIE = [CAMA[0] + CAMA[2] * 0.47, CAMA[1] + CAMA[3] * 0.75];
+const PASO_C = 7.5;                                   // lo que avanza la pata apoyada por cuadro, a esta escala
+const BRINCO = ["S8", "S6", "W3", "W4", "W5", "W6", "S14", "S17"];
+const RH = { x: -140, y: PISO_C, estado: "fuera", n: 0, mira: 1, pose: "M4", visto: "", imgs: null };
+function familia(pose) {
+  if (pose[0] === "D") { const q = SEQ.D; return { L: q.L, cx: (q.REF[0] + q.REF[2]) / 2, pie: q.pies[+pose.slice(1)] }; }
+  if (pose[0] === "W" || pose[0] === "S") return { L: LIENZO_VIDEO, cx: (REF_VIDEO[0] + REF_VIDEO[2]) / 2, pie: PIES[pose] };
+  return { L: LIENZO, cx: (CAJA[pose][0] + CAJA[pose][2]) / 2, pie: PIES[pose] };
+}
+function hakuCuartoCargar() {
+  RH.imgs = {};
+  const nombres = ["M4"];
+  for (let n = 0; n < W_N; n++) nombres.push("W" + n);
+  for (let n = 0; n < S_N; n++) nombres.push("S" + n);
+  for (let n = 0; n <= D_DORMIDO; n++) nombres.push("D" + n);
+  const [ox, oy, cw, ch] = SEQ.D.rec, L = SEQ.D.L;
+  for (const nom of nombres) {
+    const i = new Image(); i.alt = ""; i.decoding = "sync"; i.src = `img/haku-${nom}.webp`;
+    if (nom[0] === "D") Object.assign(i.style, { left: ox / L * 100 + "%", top: oy / L * 100 + "%", width: cw / L * 100 + "%", height: ch / L * 100 + "%" });
+    else Object.assign(i.style, { left: "0", top: "0", width: "100%", height: "100%" });
+    haku2.appendChild(i); RH.imgs[nom] = i;
+  }
+}
+function hakuCuartoPintar() {
+  const visible = RH.estado !== "fuera";
+  haku2.style.visibility = sombra2.style.visibility = visible ? "visible" : "hidden";
+  if (!visible) return;
+  const f = familia(RH.pose), lado = f.L * HK;
+  const t = quieto || RH.pose[0] === "D" ? [0, 0] : [azar(-0.5, 0.5), azar(-0.4, 0.4)];
+  Object.assign(haku2.style, { left: pc(RH.x - f.cx * HK + t[0], CU_W), top: pc(RH.y - f.pie * HK + t[1], CU_H), width: pc(lado, CU_W), height: pc(lado, CU_H) });
+  haku2.style.transformOrigin = `${(f.cx / f.L * 100).toFixed(2)}% 0`;
+  haku2.style.transform = RH.mira < 0 ? "scaleX(-1)" : "";
+  if (RH.pose !== RH.visto) {
+    if (RH.visto) RH.imgs[RH.visto].classList.remove("ve");
+    RH.imgs[RH.pose].classList.add("ve"); RH.visto = RH.pose;
+  }
+  // la sombra se queda en el piso (en la cama no hace falta: el cojín ya la tiene)
+  const enCama = RH.estado === "cama";
+  sombra2.style.visibility = enCama ? "hidden" : "visible";
+  const alto = PISO_C - RH.y;                         // al brincar se encoge y se aclara
+  Object.assign(sombra2.style, { left: pc(RH.x - 65 + alto * 0.2, CU_W), top: pc(PISO_C - 12, CU_H), opacity: (0.55 - Math.min(0.35, alto / 300)).toFixed(2) });
+}
+function hakuCuarto() {
+  if (!RH.imgs) { if (SEQ_LISTA && enCuarto > 0) hakuCuartoCargar(); else return; }
+  if (enCuarto < 1) { if (RH.estado !== "fuera") { RH.estado = "fuera"; RH.x = -140; RH.y = PISO_C; } hakuCuartoPintar(); return; }
+  if (RH.estado === "fuera") { RH.estado = "camina"; RH.n = 0; RH.mira = 1; }
+  const quiereCama = paradaQ > DORMIR_EN - 0.15;
+  const meta = quiereCama ? ORILLA : paradaQ >= 4.5 ? 1000 : 700;
+  const falta = meta - RH.x, lejos = Math.abs(falta) > PASO_C * 1.5;
+  switch (RH.estado) {
+    case "camina":
+      if (lejos) { RH.mira = falta > 0 ? 1 : -1; RH.pose = "W" + (RH.n % W_N); RH.n++; RH.x += RH.mira * PASO_C; }
+      else if (quiereCama) { RH.estado = "brinca"; RH.n = 0; RH.mira = 1; }
+      else { RH.estado = "sienta"; RH.n = 0; }
+      break;
+    case "sienta":
+      if (lejos || quiereCama) { RH.estado = "levanta"; RH.n = Math.min(RH.n, S_N - 1); break; }
+      RH.pose = "S" + RH.n; RH.n++;
+      if (RH.n >= S_N) { RH.estado = "sentado"; RH.pose = "M4"; RH.mira = 1; }
+      break;
+    case "sentado":
+      if (lejos || quiereCama) { RH.estado = "levanta"; RH.n = S_N - 1; }
+      break;
+    case "levanta":
+      RH.pose = "S" + Math.max(0, RH.n); RH.n -= 2;
+      if (RH.n < 0) { RH.estado = "camina"; RH.n = 0; }
+      break;
+    case "brinca": case "baja": {
+      // un brinco de stop-motion: 8 fotos en arco del piso al cojín (al bajar, las mismas al revés)
+      const sube = RH.estado === "brinca", n = RH.n, i = sube ? n : BRINCO.length - 1 - n;
+      const u = i / (BRINCO.length - 1);
+      RH.x = ORILLA + (CAMA_PIE[0] - ORILLA) * u;
+      RH.y = PISO_C + (CAMA_PIE[1] - PISO_C) * u - 4 * 75 * u * (1 - u);
+      RH.pose = BRINCO[i]; RH.mira = 1; RH.n++;
+      if (RH.n >= BRINCO.length) {
+        if (sube) { RH.estado = "cama"; RH.n = 0; RH.x = CAMA_PIE[0]; RH.y = CAMA_PIE[1]; RH.pose = "D0"; }
+        else { RH.estado = "camina"; RH.n = 0; RH.x = ORILLA; RH.y = PISO_C; }
+      }
+      break;
+    }
+    case "cama":
+      // se echa y se duerme (6 fotos por segundo); si la cámara se va, despierta, se sienta y baja de un brinco
+      if (tick % 2 === 0) RH.n = quiereCama ? Math.min(D_DORMIDO, RH.n + 1) : RH.n - 1;
+      if (RH.n < 0) { RH.estado = "baja"; RH.n = 0; break; }
+      RH.pose = "D" + (RH.n >= D_DORMIDO && !quieto ? RESPIRA[Math.floor(tick / 3) % RESPIRA.length] : RH.n);
+      break;
+  }
+  hakuCuartoPintar();
+}
+function cuartoCuadro() {
+  for (const [e, n] of saltos) {
+    const img = e.firstElementChild;
+    if (n >= SALTO.length) { img.style.transform = ""; saltos.delete(e); continue; }
+    img.style.transform = `translate3d(0, ${SALTO[n]}%, 0) rotate(${quieto ? 0 : azar(-2.5, 2.5).toFixed(1)}deg)`;
+    saltos.set(e, n + 1);
+  }
+  hakuCuarto();
+  caidaCuadro();
+}
+addEventListener("resize", () => { medirCuarto(); cuartoScroll(); });
+
+medir(); medirCuarto(); escalaTitere(); camara(); siguienteGesto(performance.now());
+requestAnimationFrame(bucle);
+// un enlace con #slug abre ese caso directo (sin caída). Para afinar un caso: ?p=0.42 lo deja en ese punto del recorrido
+{ const s0 = location.hash.slice(1);
+  if (CASOS[s0]) { abrirCaso(s0, objetos3d.find((e) => e.hash === "#" + s0), true);
+    const p0 = parseFloat(new URLSearchParams(location.search).get("p"));
+    if (p0 >= 0) requestAnimationFrame(() => { const pvE = document.getElementById("pv"); casoScroll.scrollTop = p0 * (pvE.offsetHeight - casoScroll.clientHeight); }); } }
+</script>
+</body>
+</html>
