@@ -50,7 +50,7 @@
   .haku .cuerpo { position: absolute; pointer-events: auto; cursor: pointer; }
   .abeja { position: absolute; width: 5.5%; aspect-ratio: 1; pointer-events: none; will-change: transform; opacity: 0; }
   .abeja img { width: 100%; }
-  .velo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(11,18,32,.55) 0%, rgba(11,18,32,.2) 30%, rgba(11,18,32,0) 50%); }
+  .velo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(11,18,32,.55) 0%, rgba(11,18,32,.2) 30%, rgba(11,18,32,0) 50%); will-change: opacity; }
   .grano { position: absolute; inset: -64px; pointer-events: none; opacity: .09; background: url(img/grano.webp) repeat; will-change: transform; }
   .texto { position: absolute; left: 5vw; top: 15svh; max-width: 32rem; z-index: 5; will-change: transform, opacity; }
   .mono { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--apagado); }
@@ -118,7 +118,7 @@
   .oscuro { position: absolute; inset: 0; pointer-events: none; background: #050913; opacity: 0; display: none; }
   .set.apagada .escritorio:not(.destellos), .set.apagada .frente { filter: brightness(.5) saturate(.85); }
   .luces { aspect-ratio: 2600 / 1451; }
-  .luces img { position: absolute; left: 36.154%; top: 37.974%; width: 50.154%; height: auto; opacity: 0; will-change: opacity; }
+  .luces img { position: absolute; left: 36.154%; top: 37.974%; width: 50.154%; height: auto; opacity: 0; will-change: opacity, transform; }   /* transform: conserva su trazado mientras la cámara escala (si no, se vuelve a trazar en cada cuadro) */
   .destellos { pointer-events: none; }
   /* el cajón: cuadros renderizados en Blender (blender/escena-cajon.py), recortados a 641×541 px del escritorio */
   .cajon-anim { position: absolute; left: 67.2917%; top: 59.6269%; width: 26.7083%; aspect-ratio: 641 / 541; pointer-events: none; }
@@ -1011,7 +1011,8 @@ function cuartoScroll() {
   const k = quieto ? (s > PORTADA_VH + 0.5 ? 1 : 0) : suave(entre(s - PORTADA_VH));
   enCuarto = k;
   mundo.style.transform = k ? `translate3d(${(-k * innerWidth).toFixed(1)}px, 0, 0)` : "";
-  cuarto.style.visibility = k > 0 ? "visible" : "hidden";
+  // el cuarto se hace visible medio alto de pantalla antes de entrar (aún fuera de cuadro): así se traza con calma y no de golpe
+  cuarto.style.visibility = k > 0 || (!quieto && s > PORTADA_VH - 0.5) ? "visible" : "hidden";
   esquina.style.visibility = k > 0 && k < 1 ? "visible" : "hidden";
   set.style.visibility = k < 1 ? "visible" : "hidden";
   velo.style.opacity = (1 - k).toFixed(3);
